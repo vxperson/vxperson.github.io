@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vxperson — low-level tools, built in the open</title>
+  <meta name="description" content="vxperson is a systems developer building open-source, cross-platform software: the flint USB imager, nexec UEFI and BIOS boot managers, the hibrid package manager wrapper and the cyan1de Hyprland desktop.">
+  <meta name="author" content="vxperson">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://vxperson.com/">
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="vxperson">
+  <meta property="og:url" content="https://vxperson.com/">
+  <meta property="og:title" content="vxperson — low-level tools, built in the open">
+  <meta property="og:description" content="Open-source USB imaging, UEFI and BIOS boot managers, package tooling and a Hyprland desktop — built by vxperson.">
+  <meta property="og:image" content="https://vxperson.com/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="vxperson — low-level tools, built in the open. A preview of the cyan1de desktop and the flint USB imaging tool.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="vxperson — low-level tools, built in the open">
+  <meta name="twitter:description" content="Open-source USB imaging, UEFI and BIOS boot managers, package tooling and a Hyprland desktop — built by vxperson.">
+  <meta name="twitter:image" content="https://vxperson.com/assets/img/og-image.png">
+
+  <!-- Icons & manifest -->
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Set theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove('no-js');
+      root.classList.add('js');
+      var theme = 'dark';
+      try {
+        var stored = localStorage.getItem('vx-theme');
+        if (stored === 'light' || stored === 'dark') {
+          theme = stored;
+        } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+          theme = 'light';
+        }
+      } catch (e) {}
+      root.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/cyan1de-default.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "vxperson",
+    "url": "https://vxperson.com/",
+    "image": "https://avatars.githubusercontent.com/u/258388459?v=4",
+    "jobTitle": "Systems developer",
+    "description": "Systems developer writing clean and low-level software in Rust. Focused on cross-platform utilities, hardware abstraction, and minimalist tools that just work.",
+    "knowsAbout": ["Rust", "Systems programming", "UEFI", "Legacy BIOS", "Linux", "Hyprland", "QML"],
+    "sameAs": ["https://github.com/vxperson"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Inline icon sprite -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 7 5 5-5 5m8 0h6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6.1 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 3 .1 3.3.8.9 1.2 2 1.2 3.3 0 4.7-2.8 5.8-5.5 6.1.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.5 11.5 0 0 0 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.6 10.4 4.6v6.9H3V5.6Zm8.4-1.1L21 3.2v8.3h-9.6V4.5ZM3 12.5h7.4v6.9L3 18.4v-5.9Zm8.4 0H21v8.3l-9.6-1.3v-7Z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="vxperson — home">
+        <span class="brand__mark" aria-hidden="true">vx</span>
+        <span class="brand__name">vxperson<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/vxperson" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"></use></svg>
+          GitHub
+          <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+        </a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow reveal"><span class="eyebrow__dot" aria-hidden="true"></span>Systems developer · Open source</p>
+          <h1 class="hero__title reveal" id="hero-title" style="--delay: 60ms">Low-level tools.<br><span class="grad">Built in the open.</span></h1>
+          <p class="hero__lead reveal" style="--delay: 120ms">I'm <strong>vxperson</strong> — a systems developer writing clean, low-level software in Rust. I build cross-platform utilities, boot managers, imaging tools and desktop environments that just work.</p>
+          <div class="hero__actions reveal" style="--delay: 180ms">
+            <a class="btn btn--primary" href="#projects">
+              Explore projects
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/vxperson" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"></use></svg>
+              GitHub
+              <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+          </div>
+          <ul class="hero__meta reveal" style="--delay: 240ms" aria-label="Quick facts">
+            <li><strong>5</strong> public projects</li>
+            <li><strong>4</strong> written in Rust</li>
+            <li><strong>100%</strong> MIT-licensed</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal" style="--delay: 160ms">
+          <div class="hero__glow" aria-hidden="true"></div>
+          <figure class="hero-shot">
+            <div class="hero-shot__bar" aria-hidden="true">
+              <span class="window-dots"><i></i><i></i><i></i></span>
+              <span class="hero-shot__label">cyan1de — default desktop</span>
+              <span class="hero-shot__tag">Hyprland + Quickshell</span>
+            </div>
+            <img src="assets/img/cyan1de-default.webp" width="1600" height="900" alt="The cyan1de desktop with tiled Firefox, image viewer, text editor, file manager and document viewer windows above a floating panel" fetchpriority="high" decoding="async">
+          </figure>
+
+          <div class="float-card float-card--flint" aria-hidden="true">
+            <img src="assets/img/flint-icon.png" width="40" height="40" alt="">
+            <div>
+              <strong>flint</strong>
+              <span>USB imaging · v2.2.2</span>
+            </div>
+            <span class="float-card__badge">Rust</span>
+          </div>
+
+          <div class="float-card float-card--boot" aria-hidden="true">
+            <div class="float-card__head"><span>nexec</span><span>UEFI</span></div>
+            <div class="mini-boot">
+              <span class="is-active"><i>›</i>Arch Linux</span>
+              <span><i></i>Windows</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span>flint <i>✦</i> USB imaging</span>
+          <span>cyan1de <i>✦</i> Hyprland desktop</span>
+          <span>nexec <i>✦</i> UEFI boot manager</span>
+          <span>nexec-lgc <i>✦</i> Legacy BIOS</span>
+          <span>hibrid <i>✦</i> Package manager wrapper</span>
+        </div>
+        <div class="ticker__group">
+          <span>flint <i>✦</i> USB imaging</span>
+          <span>cyan1de <i>✦</i> Hyprland desktop</span>
+          <span>nexec <i>✦</i> UEFI boot manager</span>
+          <span>nexec-lgc <i>✦</i> Legacy BIOS</span>
+          <span>hibrid <i>✦</i> Package manager wrapper</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label"><span>01</span> Projects</p>
+          <div class="section-head__row">
+            <h2 id="projects-title">Things I've built</h2>
+            <p>Five public projects, all open source. From flashing USB drives and booting kernels to wrapping every package manager and rethinking the Linux desktop.</p>
+          </div>
+        </header>
+
+        <div class="bento">
+          <!-- cyan1de -->
+          <article class="project-card project-card--wide project-card--cyan1de reveal" style="--accent: #38bdf8; --accent-2: #2dd4bf;" aria-labelledby="project-cyan1de">
+            <div class="carousel" data-carousel role="group" aria-roledescription="carousel" aria-label="cyan1de screenshots">
+              <div class="carousel__viewport">
+                <figure class="carousel__slide is-active" data-caption="The default cyan1de desktop, with its floating panel and tiling layout.">
+                  <img src="assets/img/cyan1de-default.webp" width="1600" height="900" loading="lazy" decoding="async" alt="cyan1de desktop showing tiled browser, image viewer, text editor, file manager and document viewer windows">
+                </figure>
+                <figure class="carousel__slide" data-caption="Tiling window management, a system monitor and a large clock in dark mode.">
+                  <img src="assets/img/cyan1de-tiling.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Dark cyan1de desktop with tiling windows, a system monitor, terminal, clock and bar chart">
+                </figure>
+                <figure class="carousel__slide" data-caption="A graphical settings app for panels, keybinds, effects and more.">
+                  <img src="assets/img/cyan1de-settings.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The cyan1de settings app open to the Appearance page, with toggle switches and panel layout controls over a green mountain wallpaper">
+                </figure>
+                <figure class="carousel__slide" data-caption="A graphical package store for pacman, AUR and Flathub.">
+                  <img src="assets/img/cyan1de-store.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The cyan1de package store displaying application cards over a dark cosmic wallpaper">
+                </figure>
+              </div>
+
+              <button class="carousel__expand" type="button" aria-label="Open screenshot in full size">
+                <svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg>
+              </button>
+
+              <div class="carousel__controls">
+                <p class="carousel__caption" data-carousel-caption aria-live="polite">The default cyan1de desktop, with its floating panel and tiling layout.</p>
+                <div class="carousel__dots" role="group" aria-label="Choose screenshot">
+                  <button class="carousel__dot is-active" type="button" data-slide="0" aria-label="Screenshot 1: default desktop" aria-pressed="true"></button>
+                  <button class="carousel__dot" type="button" data-slide="1" aria-label="Screenshot 2: tiling window management" aria-pressed="false"></button>
+                  <button class="carousel__dot" type="button" data-slide="2" aria-label="Screenshot 3: settings app" aria-pressed="false"></button>
+                  <button class="carousel__dot" type="button" data-slide="3" aria-label="Screenshot 4: package store" aria-pressed="false"></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-kicker"><span class="project-kicker__type">Desktop environment</span><span class="dot-sep" aria-hidden="true">·</span><span>QML · Shell · Python</span></div>
+              <div class="project-title-row">
+                <h3 id="project-cyan1de">cyan1de</h3>
+                <span class="project-license">MIT</span>
+              </div>
+              <p class="project-desc">A clean, portable <strong>Hyprland + Quickshell</strong> desktop for Arch-based systems. Floating pill panels, launcher, lockscreen, OSD, a full settings app and a graphical package store — all wired together.</p>
+              <ul class="tags" aria-label="Highlights">
+                <li>Hyprland</li>
+                <li>Quickshell</li>
+                <li>Wayland</li>
+                <li>Arch Linux</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="https://github.com/vxperson/cyan1de" target="_blank" rel="noopener noreferrer">View source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+                <a class="text-link text-link--muted" href="https://github.com/vxperson/cyan1de#installation" target="_blank" rel="noopener noreferrer">Install guide <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- flint -->
+          <article class="project-card project-card--side project-card--flint reveal" style="--accent: #fbbf24; --accent-2: #fb923c;" aria-labelledby="project-flint">
+            <div class="project-media flint-visual" aria-hidden="true">
+              <div class="flint-visual__inner">
+                <div class="flint-badge">
+                  <img src="assets/img/flint-icon.png" width="64" height="64" alt="">
+                  <div class="flint-badge__text">
+                    <span class="mono-label">USB imaging toolkit</span>
+                    <span class="flint-badge__ver">flint · v2.2.2</span>
+                  </div>
+                </div>
+                <div class="flint-modes">
+                  <div class="flint-mode">
+                    <span class="flint-mode__icon"><svg class="icon icon--fill"><use href="#i-windows"></use></svg></span>
+                    <span><strong>Windows USB</strong><small>MBR / GPT · GRUB optional</small></span>
+                  </div>
+                  <div class="flint-mode">
+                    <span class="flint-mode__icon"><svg class="icon"><use href="#i-terminal"></use></svg></span>
+                    <span><strong>Linux USB</strong><small>dd flash · SHA256 verify</small></span>
+                  </div>
+                  <div class="flint-mode flint-mode--hot">
+                    <span class="flint-mode__icon"><svg class="icon"><use href="#i-layers"></use></svg></span>
+                    <span><strong>Multi-Boot</strong><small>Drag &amp; drop ISOs · UEFI + BIOS</small></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-kicker"><span class="project-kicker__type">USB imaging</span><span class="dot-sep" aria-hidden="true">·</span><span>Rust · GUI</span></div>
+              <div class="project-title-row">
+                <h3 id="project-flint">flint</h3>
+                <span class="project-license">MIT</span>
+              </div>
+              <p class="project-desc">An all-in-one USB imaging tool. Flash Windows or Linux ISOs, or build a <strong>Ventoy-style multi-boot drive</strong> that you can drag ISOs onto whenever you like.</p>
+              <ul class="tags" aria-label="Highlights">
+                <li>Windows ISO</li>
+                <li>Linux ISO</li>
+                <li>Multi-Boot</li>
+                <li>UEFI + BIOS</li>
+              </ul>
+              <div class="project-links project-links--downloads">
+                <a class="dl-btn" href="https://github.com/vxperson/flint/releases/download/v2.2.2/flint-v2.2.2_linux" aria-label="Download flint v2.2.2 for Linux, 15.3 megabytes">
+                  <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+                  Linux <small>15.3 MB</small>
+                </a>
+                <a class="dl-btn" href="https://github.com/vxperson/flint/releases/download/v2.2.2/flint-v2.2.2_win.exe" aria-label="Download flint v2.2.2 for Windows, 9.8 megabytes">
+                  <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+                  Windows <small>9.8 MB</small>
+                </a>
+                <a class="icon-link" href="https://github.com/vxperson/flint" target="_blank" rel="noopener noreferrer" aria-label="flint on GitHub" title="flint on GitHub">
+                  <svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"></use></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- nexec -->
+          <article class="project-card project-card--third project-card--nexec reveal" style="--accent: #a78bfa; --accent-2: #818cf8;" aria-labelledby="project-nexec">
+            <div class="project-media boot-visual" aria-hidden="true">
+              <div class="boot-frame">
+                <div class="boot-frame__bar"><span>nexec</span><span class="mono-dim">UEFI · x86_64</span></div>
+                <div class="boot-frame__title">Select boot entry</div>
+                <div class="boot-entry is-active"><span class="boot-entry__mark">›</span><span>Arch Linux</span><span class="boot-entry__path">\vmlinuz-linux</span></div>
+                <div class="boot-entry"><span class="boot-entry__mark"></span><span>Windows Boot Manager</span><span class="boot-entry__path">bootmgfw.efi</span></div>
+                <div class="boot-entry"><span class="boot-entry__mark"></span><span>UEFI Firmware Settings</span><span class="boot-entry__path"></span></div>
+                <div class="boot-frame__foot"><span>↑↓ select</span><span>enter boot</span><span>5s timeout</span></div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-kicker"><span class="project-kicker__type">UEFI boot manager</span><span class="dot-sep" aria-hidden="true">·</span><span>Rust</span></div>
+              <div class="project-title-row">
+                <h3 id="project-nexec">nexec</h3>
+                <span class="project-license">MIT</span>
+              </div>
+              <p class="project-desc">A lightweight UEFI boot manager that finds your installed systems, builds a boot menu and loads kernels directly — with auto-detection, boot counting and plain config files.</p>
+              <ul class="tags" aria-label="Highlights">
+                <li>Auto-detect</li>
+                <li>Boot counting</li>
+                <li>UKI + BLS</li>
+                <li>Secure Boot</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="https://github.com/vxperson/nexec" target="_blank" rel="noopener noreferrer">View source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+                <a class="text-link text-link--muted" href="https://github.com/vxperson/nexec/releases/latest" target="_blank" rel="noopener noreferrer">Download v2.3.0 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- nexec-lgc -->
+          <article class="project-card project-card--third project-card--nexec-lgc reveal" style="--accent: #fb923c; --accent-2: #f97316;" aria-labelledby="project-nexec-lgc">
+            <div class="project-media boot-visual boot-visual--legacy" aria-hidden="true">
+              <div class="boot-frame boot-frame--legacy">
+                <div class="boot-frame__bar"><span>nexec-lgc</span><span class="mono-dim">Legacy BIOS · x86</span></div>
+                <div class="boot-frame__title">Select boot entry</div>
+                <div class="boot-entry is-active"><span class="boot-entry__mark">›</span><span>Arch Linux</span><span class="boot-entry__path">Linux</span></div>
+                <div class="boot-entry"><span class="boot-entry__mark"></span><span>Windows</span><span class="boot-entry__path">Windows</span></div>
+                <div class="boot-frame__foot"><span>MBR boot</span><span>BIOS</span><span>v0.1.0</span></div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-kicker"><span class="project-kicker__type">Legacy BIOS boot manager</span><span class="dot-sep" aria-hidden="true">·</span><span>Rust + Assembly</span></div>
+              <div class="project-title-row">
+                <h3 id="project-nexec-lgc">nexec-lgc</h3>
+                <span class="project-license">MIT</span>
+              </div>
+              <p class="project-desc">The BIOS counterpart to nexec. A lightweight legacy boot manager for x86 Linux and Windows that lives in your MBR, finds installed systems and loads the kernel.</p>
+              <ul class="tags" aria-label="Highlights">
+                <li>Legacy BIOS</li>
+                <li>MBR</li>
+                <li>x86</li>
+                <li>Linux + Windows</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="https://github.com/vxperson/nexec-lgc" target="_blank" rel="noopener noreferrer">View source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+                <a class="text-link text-link--muted" href="https://github.com/vxperson/nexec-lgc/releases/latest" target="_blank" rel="noopener noreferrer">Download v0.1.0 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- hibrid -->
+          <article class="project-card project-card--third project-card--hibrid reveal" style="--accent: #34d399; --accent-2: #10b981;" aria-labelledby="project-hibrid">
+            <div class="project-media term-visual" aria-hidden="true">
+              <div class="term-frame">
+                <div class="term-frame__bar">
+                  <span class="window-dots window-dots--sm"><i></i><i></i><i></i></span>
+                  <span>hibrid — one CLI, every package manager</span>
+                </div>
+                <div class="term-frame__body">
+                  <p><span class="term-prompt">$</span> hibrid install firefox</p>
+                  <p class="term-ok">✓ apt detected · firefox installed</p>
+                  <p><span class="term-prompt">$</span> hibrid -If spotify</p>
+                  <p class="term-ok">✓ flatpak backend ready</p>
+                  <p><span class="term-prompt">$</span> <span class="term-cursor"></span></p>
+                </div>
+              </div>
+              <div class="term-backends">
+                <span>apt</span><span>pacman</span><span>dnf</span><span>emerge</span><span>brew</span><span>winget</span><span>flatpak</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-kicker"><span class="project-kicker__type">Package manager wrapper</span><span class="dot-sep" aria-hidden="true">·</span><span>Rust</span></div>
+              <div class="project-title-row">
+                <h3 id="project-hibrid">hibrid</h3>
+                <span class="project-license">MIT</span>
+              </div>
+              <p class="project-desc">One CLI for every package manager. Install, remove, update, list and search across apt, pacman, dnf, emerge, brew, winget and Flatpak — with dry runs, quiet mode and batched operations.</p>
+              <ul class="tags" aria-label="Highlights">
+                <li>Unified CLI</li>
+                <li>Auto-detect</li>
+                <li>Dry run</li>
+                <li>Batch ops</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="https://github.com/vxperson/hibrid" target="_blank" rel="noopener noreferrer">View source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+                <span class="project-note">No release yet · build from source</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label"><span>02</span> About</p>
+          <div class="section-head__row">
+            <h2 id="about-title">Open source by default.<br>Low-level by choice.</h2>
+            <p>I build whatever I feel like building and make sure it's cross-platform. I write CLI tools and desktop interfaces in Rust because I enjoy the process, and I keep everything open source because I'm all for an open source future.</p>
+          </div>
+        </header>
+
+        <div class="about__grid">
+          <div class="about__focus reveal">
+            <p class="mono-label about__label">Technical focus</p>
+            <ol class="focus-list">
+              <li>
+                <span class="focus-list__num">01</span>
+                <div>
+                  <h3>Systems &amp; hardware abstraction</h3>
+                  <p>Boot managers, raw disk imaging and firmware-facing code. I like working where software meets the machine.</p>
+                </div>
+              </li>
+              <li>
+                <span class="focus-list__num">02</span>
+                <div>
+                  <h3>Cross-platform, not cross-purpose</h3>
+                  <p>CLI tools and GUIs designed to work across Linux, Windows and macOS instead of assuming one operating system.</p>
+                </div>
+              </li>
+              <li>
+                <span class="focus-list__num">03</span>
+                <div>
+                  <h3>Lightweight Rust</h3>
+                  <p>Small, fast binaries, honest dependencies and plain config files. Tools that stay out of your way.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <aside class="about__quote reveal" style="--delay: 100ms" aria-label="A note from vxperson">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>Most of my working tools are the result of stubbornness and pure luck.</blockquote>
+            <p class="about__attribution">— vxperson, <a href="https://github.com/vxperson" target="_blank" rel="noopener noreferrer">GitHub profile</a></p>
+            <div class="about__stack">
+              <span class="mono-label">Tools I reach for</span>
+              <ul class="stack-list">
+                <li>Rust</li>
+                <li>QML</li>
+                <li>Lua</li>
+                <li>Shell</li>
+                <li>Python</li>
+                <li>Linux</li>
+                <li>Hyprland</li>
+                <li>Git</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__panel reveal">
+          <div class="cta__copy">
+            <p class="section-label"><span>03</span> Get the code</p>
+            <h2 id="cta-title">Everything's open source.<br>Go take a look.</h2>
+            <p>Five projects, all MIT-licensed. Clone them, break them, open an issue or a PR — it's all on GitHub.</p>
+          </div>
+          <div class="cta__actions">
+            <a class="btn btn--primary btn--lg" href="https://github.com/vxperson" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"></use></svg>
+              github.com/vxperson
+              <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#top">
+              Back to top
+              <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand brand--small" href="#top" aria-label="vxperson — back to top">
+          <span class="brand__mark" aria-hidden="true">vx</span>
+          <span class="brand__name">vxperson<span class="brand__dot">.</span></span>
+        </a>
+        <p>Systems software, built in the open.</p>
+      </div>
+      <nav class="site-footer__links" aria-label="Footer">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/vxperson" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://github.com/vxperson/vxperson.github.io" target="_blank" rel="noopener noreferrer">Site source ↗</a>
+      </nav>
+      <div class="site-footer__meta">
+        <span>© <span data-year>2026</span> vxperson</span>
+        <span>No trackers, no cookies, no build step.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox__inner">
+      <button class="icon-btn lightbox__close" type="button" aria-label="Close screenshot">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <img class="lightbox__img" src="assets/img/cyan1de-default.webp" width="1600" height="900" alt="">
+      <div class="lightbox__foot">
+        <p class="lightbox__caption" id="lightbox-caption"></p>
+        <div class="lightbox__nav">
+          <button type="button" data-lightbox-prev aria-label="Previous screenshot"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
+          <span data-lightbox-count>1 / 4</span>
+          <button type="button" data-lightbox-next aria-label="Next screenshot"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
