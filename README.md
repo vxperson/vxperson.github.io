@@ -2,9 +2,9 @@
 
 Personal homepage for **vxperson**: a static showcase of all five public projects (`flint`, `cyan1de`, `nexec`, `nexec-lgc` and `hibrid`).
 
-Built with plain HTML, CSS and JavaScript. No frameworks, no build step, no trackers, no external requests. Fonts and images are self-hosted. The look is warm and editorial, with a serif headline, real screenshots only, and layered contour-line backgrounds that work in both dark and light themes.
+Built with plain HTML, CSS and JavaScript. No frameworks, no build step, no trackers, no external requests. Fonts and images are self-hosted. Everything on the page is set in JetBrainsMono Nerd Font (regular, italic, medium, and bold), paired with real screenshots and layered contour-line backgrounds that work in both dark and light themes.
 
-The header has a color scheme picker with five palettes (Ember, Moss, Harbor, Plum, Graphite). Each palette has dark and light values, and both the palette and the dark/light choice are saved in `localStorage` (`vx-scheme` and `vx-theme`). Technical labels, project icons, file sizes, and fact rows use JetBrainsMono Nerd Font.
+The header has a color scheme picker with five palettes (Ember, Moss, Harbor, Plum, Graphite). Each palette has dark and light values, and both the palette and the dark/light choice are saved in `localStorage` (`vx-scheme` and `vx-theme`). Project labels also use Nerd Font glyphs for the monitor, USB, chip, floppy, and package icons.
 
 ## What's inside
 
@@ -18,7 +18,7 @@ site.webmanifest            PWA / browser metadata
 assets/css/styles.css       All styles, dark + light themes, background art layers
 assets/js/main.js           Theme toggle, color scheme picker, mobile nav, screenshot gallery, lightbox, reveal
 assets/img/                 WebP screenshots, contour SVGs, flint icon, favicons, og-image.png
-assets/fonts/               Newsreader (regular + italic), DM Sans, JetBrainsMono Nerd Font (regular + bold), WOFF2
+assets/fonts/               JetBrainsMono Nerd Font (regular, italic, medium, bold), WOFF2
 assets/licenses/            Font licences
 ```
 
@@ -89,4 +89,4 @@ git push
 
 GitHub Pages redeploys automatically on every push to `main`.
 
-When you change `assets/css/styles.css` or `assets/js/main.js`, bump the `?v=3` version number on those URLs in `index.html` (and the CSS URL in `404.html`). GitHub Pages caches assets for about 10 minutes, so without a new version number a returning browser can pair the new HTML with the old CSS, which makes new components look unstyled. Bump it to `?v=4`, `?v=5`, and so on after each asset change.
+When you change `assets/css/styles.css` or `assets/js/main.js`, bump the `?v=4` version number on those URLs in `index.html` (and the CSS URL in `404.html`). GitHub Pages caches assets for about 10 minutes, so without a new version number a returning browser can pair the new HTML with the old CSS, which makes new components look unstyled. Bump it to `?v=5`, `?v=6`, and so on after each asset change.
