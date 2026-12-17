@@ -1,12 +1,12 @@
 {
-  "name": "vxperson — low-level tools, built in the open",
+  "name": "vxperson | low-level tools, mostly in Rust",
   "short_name": "vxperson",
-  "description": "Open-source USB imaging, UEFI and BIOS boot managers, package tooling and a Hyprland desktop — built by vxperson.",
+  "description": "Small, open-source tools for the lower layers of a computer: USB imaging, boot managers, package wrappers, and a Linux desktop.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
-  "background_color": "#07090c",
-  "theme_color": "#07090c",
+  "background_color": "#12110f",
+  "theme_color": "#12110f",
   "icons": [
     {
       "src": "/assets/img/favicon-192.png",

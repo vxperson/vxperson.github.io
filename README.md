@@ -1,26 +1,26 @@
 # vxperson.com
 
-Personal homepage for **vxperson** — a static showcase of all five public projects: `flint`, `cyan1de`, `nexec`, `nexec-lgc` and `hibrid`.
+Personal homepage for **vxperson**: a static showcase of all five public projects (`flint`, `cyan1de`, `nexec`, `nexec-lgc` and `hibrid`).
 
-Built with plain HTML, CSS and JavaScript. No frameworks, no build step, no trackers, no external requests. Fonts and images are self-hosted.
+Built with plain HTML, CSS and JavaScript. No frameworks, no build step, no trackers, no external requests. Fonts and images are self-hosted. The look is warm and editorial, with a serif headline, real screenshots only, and layered contour-line backgrounds that work in both dark and light themes.
 
 ## What's inside
 
 ```
-index.html                  Homepage (hero, project bento, about, CTA, lightbox)
+index.html                  Homepage (hero, cyan1de gallery, project list, about, outro, lightbox)
 404.html                    GitHub Pages 404 page
 CNAME                       vxperson.com
 .nojekyll                   Serve files as-is (skip Jekyll)
 robots.txt / sitemap.xml    Search engine basics
 site.webmanifest            PWA / browser metadata
-assets/css/styles.css       All styles, dark + light themes
-assets/js/main.js           Theme toggle, mobile nav, carousel, lightbox, reveal
-assets/img/                 Optimised WebP screenshots, flint icon, favicons, og-image.png
-assets/fonts/               Space Grotesk + JetBrains Mono (WOFF2, OFL)
+assets/css/styles.css       All styles, dark + light themes, background art layers
+assets/js/main.js           Theme toggle, mobile nav, screenshot gallery, lightbox, reveal
+assets/img/                 WebP screenshots, contour SVGs, flint icon, favicons, og-image.png
+assets/fonts/               Newsreader (regular + italic), DM Sans, JetBrains Mono (WOFF2, OFL)
 assets/licenses/            Font licences
 ```
 
-Project copy lives directly in `index.html`. Release download links in the `flint` card point at `v2.2.2`; the `nexec` / `nexec-lgc` buttons open their latest release pages.
+Project copy lives directly in `index.html`. Release download links in the `flint` entry point at `v2.2.2`; the `nexec` / `nexec-lgc` links open their latest release pages.
 
 ## Preview locally
 
@@ -35,30 +35,26 @@ python3 -m http.server 4173
 ### Status
 
 - **Done:** repo created at `vxperson/vxperson.github.io`, site pushed to `main`, Pages enabled (`main` / root), Pages build finished, custom domain set to `vxperson.com`.
-- **Remaining:** point Cloudflare DNS at GitHub Pages (step 1 below), then enable HTTPS (step 2).
+- **Done:** Cloudflare DNS points at GitHub Pages (`vxperson.com` and `www` are both CNAMEs to `vxperson.github.io`, DNS only). GitHub's health check reports `is_served_by_pages: true` and `is_pointed_to_github_pages_ip: true`.
+- **Remaining:** GitHub is still issuing the HTTPS certificate. Once `curl -sI https://vxperson.com` returns `200`, run the command in step 2 to enforce HTTPS.
 
-### 1. Point Cloudflare DNS at GitHub Pages (remaining)
+### 1. Cloudflare DNS (done, kept for reference)
 
-`vxperson.com` uses Cloudflare nameservers (`bob.ns.cloudflare.com`, `kim.ns.cloudflare.com`). In Cloudflare → `vxperson.com` → **DNS → Records**:
+`vxperson.com` uses Cloudflare nameservers (`bob.ns.cloudflare.com`, `kim.ns.cloudflare.com`) and is registered through Cloudflare Registrar. The registrar adds a locked apex `CNAME` to `default-page.registrar.cloudflare.com` for its parking page, which cannot be edited from DNS.
 
-1. Delete the existing **A** and **AAAA** records for `vxperson.com` / `@` (they currently point at Cloudflare's proxy / parking setup). Leave everything else alone, especially **MX** (`mx01.mail.icloud.com`, `mx02.mail.icloud.com`) and **TXT** (`apple-domain=…`, `v=spf1 include:icloud.com ~all`).
-2. Add these records, all with proxy status **DNS only** (grey cloud):
+1. In Cloudflare, open **Domain Registration** (or **Registrar**) → `vxperson.com` → **Configuration**, and turn **Parking Page** off. This removes the locked parking CNAME.
+2. In **DNS → Records**, add these two records, both with proxy status **DNS only** (grey cloud):
 
-| Type | Name | Content | Proxy status |
+| Type | Name | Target | Proxy status |
 | --- | --- | --- | --- |
-| A | `@` | `185.199.108.153` | DNS only |
-| A | `@` | `185.199.109.153` | DNS only |
-| A | `@` | `185.199.110.153` | DNS only |
-| A | `@` | `185.199.111.153` | DNS only |
+| CNAME | `@` (or `vxperson.com`) | `vxperson.github.io` | DNS only |
 | CNAME | `www` | `vxperson.github.io` | DNS only |
 
-If GitHub shows a **DNS check** warning or a verification TXT record under **Settings → Pages**, add the exact TXT record it gives you. It usually looks like `_github-pages-challenge-vxperson` with a token value.
+Cloudflare flattens the apex CNAME into GitHub Pages' IP addresses automatically. Leave the `sig1._domainkey`, `MX` and `TXT` records untouched; those are iCloud email records.
 
-Optional IPv6: add AAAA records for `@` with `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153` and `2606:50c0:8003::153`, also DNS only. The site works fine without them.
+### 2. Enable HTTPS and verify (remaining)
 
-### 2. Enable HTTPS and verify
-
-Wait for DNS to propagate and GitHub to issue the certificate (usually minutes, occasionally up to an hour or two). Then enable **Enforce HTTPS** in **Settings → Pages**, or run:
+Wait for GitHub to issue the certificate, then enable **Enforce HTTPS** in **Settings → Pages**, or run:
 
 ```bash
 gh api --method PUT repos/vxperson/vxperson.github.io/pages -F 'https_enforced=true'

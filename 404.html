@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 — vxperson</title>
+  <title>404 | vxperson</title>
   <meta name="description" content="Page not found on vxperson.com.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#07090c">
+  <meta name="theme-color" content="#12110f">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <script>
@@ -17,8 +17,11 @@
       var theme = 'dark';
       try {
         var stored = localStorage.getItem('vx-theme');
-        if (stored === 'light' || stored === 'dark') theme = stored;
-        else if (window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+        if (stored === 'light' || stored === 'dark') {
+          theme = stored;
+        } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+          theme = 'light';
+        }
       } catch (e) {}
       root.dataset.theme = theme;
     })();
@@ -28,16 +31,13 @@
 <body class="not-found-page">
   <main class="not-found">
     <div class="container not-found__inner">
-      <a class="brand" href="/" aria-label="vxperson — home">
-        <span class="brand__mark" aria-hidden="true">vx</span>
-        <span class="brand__name">vxperson<span class="brand__dot">.</span></span>
-      </a>
-      <p class="section-label"><span>404</span> Page not found</p>
-      <h1>This page took an<br><span class="grad">unplanned reboot.</span></h1>
-      <p class="not-found__lead">The URL you're after doesn't exist — or it moved. Everything worth seeing is back on the homepage.</p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="/">Back to vxperson.com</a>
-        <a class="btn btn--ghost" href="https://github.com/vxperson" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="not-found__brand" href="/">vxperson<span>.</span></a>
+      <p class="kicker">Page not found</p>
+      <h1>This page doesn't exist.</h1>
+      <p class="not-found__lead">The link might be old, or maybe I moved something around. Either way, the homepage is a good place to start.</p>
+      <div class="not-found__actions">
+        <a class="btn btn--solid" href="/">Back to vxperson.com</a>
+        <a class="link-arrow" href="https://github.com/vxperson" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>
   </main>

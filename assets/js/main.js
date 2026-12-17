@@ -1,4 +1,4 @@
-/* vxperson.com — small, dependency-free interactions */
+/* vxperson.com: small, dependency-free interactions */
 (() => {
   'use strict';
 
@@ -22,7 +22,7 @@
       themeToggle.setAttribute('title', label);
     }
     if (themeMeta) {
-      themeMeta.setAttribute('content', theme === 'dark' ? '#07090c' : '#f5f6f3');
+      themeMeta.setAttribute('content', theme === 'dark' ? '#12110f' : '#f4efe5');
     }
   };
 
@@ -34,7 +34,7 @@
     try {
       localStorage.setItem(THEME_KEY, next);
     } catch (err) {
-      /* private mode / storage disabled — theme still switches for this page */
+      /* storage disabled: theme still switches for this page */
     }
     syncThemeUI();
   });
@@ -59,7 +59,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Header state + mobile navigation
+     Header state and mobile navigation
      ------------------------------------------------------------------------ */
 
   const header = document.querySelector('.site-header');
@@ -107,7 +107,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     Scroll reveal
+     Reveal on scroll
      ------------------------------------------------------------------------ */
 
   const revealEls = Array.from(document.querySelectorAll('.reveal'));
@@ -122,7 +122,7 @@
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
   } else {
@@ -130,16 +130,16 @@
   }
 
   /* ------------------------------------------------------------------------
-     cyan1de screenshot carousel + lightbox
+     cyan1de screenshot gallery and lightbox
      ------------------------------------------------------------------------ */
 
-  const carousel = document.querySelector('[data-carousel]');
+  const gallery = document.querySelector('[data-gallery]');
 
-  if (carousel) {
-    const slides = Array.from(carousel.querySelectorAll('.carousel__slide'));
-    const dots = Array.from(carousel.querySelectorAll('[data-slide]'));
-    const caption = carousel.querySelector('[data-carousel-caption]');
-    const expandBtn = carousel.querySelector('.carousel__expand');
+  if (gallery) {
+    const slides = Array.from(gallery.querySelectorAll('.gallery__slide'));
+    const thumbs = Array.from(gallery.querySelectorAll('[data-slide]'));
+    const caption = gallery.querySelector('[data-gallery-caption]');
+    const expandBtn = gallery.querySelector('[data-gallery-expand]');
     const lightbox = document.getElementById('lightbox');
     const lbImg = lightbox?.querySelector('.lightbox__img');
     const lbCaption = lightbox?.querySelector('.lightbox__caption');
@@ -163,20 +163,20 @@
     const render = (next) => {
       index = (next + slides.length) % slides.length;
       slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
-      dots.forEach((dot, i) => {
+      thumbs.forEach((thumb, i) => {
         const active = i === index;
-        dot.classList.toggle('is-active', active);
-        dot.setAttribute('aria-pressed', String(active));
+        thumb.classList.toggle('is-active', active);
+        thumb.setAttribute('aria-pressed', String(active));
       });
       if (caption) caption.textContent = slides[index]?.dataset.caption || '';
       if (lightbox?.open) updateLightbox();
     };
 
-    dots.forEach((dot, i) => {
-      dot.addEventListener('click', () => render(i));
+    thumbs.forEach((thumb, i) => {
+      thumb.addEventListener('click', () => render(i));
     });
 
-    carousel.addEventListener('keydown', (event) => {
+    gallery.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowRight') {
         event.preventDefault();
         render(index + 1);
