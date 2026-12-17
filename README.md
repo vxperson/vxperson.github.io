@@ -4,6 +4,8 @@ Personal homepage for **vxperson**: a static showcase of all five public project
 
 Built with plain HTML, CSS and JavaScript. No frameworks, no build step, no trackers, no external requests. Fonts and images are self-hosted. The look is warm and editorial, with a serif headline, real screenshots only, and layered contour-line backgrounds that work in both dark and light themes.
 
+The header has a color scheme picker with five palettes (Ember, Moss, Harbor, Plum, Graphite). Each palette has dark and light values, and both the palette and the dark/light choice are saved in `localStorage` (`vx-scheme` and `vx-theme`). Technical labels, project icons, file sizes, and fact rows use JetBrainsMono Nerd Font.
+
 ## What's inside
 
 ```
@@ -14,9 +16,9 @@ CNAME                       vxperson.com
 robots.txt / sitemap.xml    Search engine basics
 site.webmanifest            PWA / browser metadata
 assets/css/styles.css       All styles, dark + light themes, background art layers
-assets/js/main.js           Theme toggle, mobile nav, screenshot gallery, lightbox, reveal
+assets/js/main.js           Theme toggle, color scheme picker, mobile nav, screenshot gallery, lightbox, reveal
 assets/img/                 WebP screenshots, contour SVGs, flint icon, favicons, og-image.png
-assets/fonts/               Newsreader (regular + italic), DM Sans, JetBrains Mono (WOFF2, OFL)
+assets/fonts/               Newsreader (regular + italic), DM Sans, JetBrainsMono Nerd Font (regular + bold), WOFF2
 assets/licenses/            Font licences
 ```
 

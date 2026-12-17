@@ -38,6 +38,8 @@
       root.classList.remove('no-js');
       root.classList.add('js');
       var theme = 'dark';
+      var scheme = 'ember';
+      var schemes = ['ember', 'moss', 'harbor', 'plum', 'graphite'];
       try {
         var stored = localStorage.getItem('vx-theme');
         if (stored === 'light' || stored === 'dark') {
@@ -45,8 +47,11 @@
         } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
           theme = 'light';
         }
+        var storedScheme = localStorage.getItem('vx-scheme');
+        if (schemes.indexOf(storedScheme) !== -1) scheme = storedScheme;
       } catch (e) {}
       root.dataset.theme = theme;
+      root.dataset.scheme = scheme;
     })();
   </script>
 
@@ -86,6 +91,8 @@
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6.1 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 3 .1 3.3.8.9 1.2 2 1.2 3.3 0 4.7-2.8 5.8-5.5 6.1.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.5 11.5 0 0 0 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.4a1.9 1.9 0 0 0 0-3.8h-.6a1.6 1.6 0 0 1 0-3.2H16a5 5 0 0 0 5-5c0-3.3-4-6-9-6Z"/><circle cx="7.8" cy="11.2" r="1"/><circle cx="10" cy="7.4" r="1"/><circle cx="14.6" cy="7.8" r="1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
   </svg>
 
   <header class="site-header" id="top">
@@ -102,6 +109,45 @@
       </nav>
 
       <div class="header__actions">
+        <div class="scheme-picker">
+          <button class="icon-btn scheme-toggle" type="button" aria-label="Choose color scheme" title="Color scheme" aria-haspopup="true" aria-expanded="false" aria-controls="scheme-pop">
+            <svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg>
+          </button>
+          <div class="scheme-pop" id="scheme-pop" role="group" aria-label="Color scheme">
+            <div class="scheme-pop__head">
+              <p class="scheme-pop__title">Color scheme</p>
+              <p class="scheme-pop__hint">Saved on this device</p>
+            </div>
+            <div class="scheme-options">
+              <button class="scheme-option" type="button" data-scheme-option="ember" aria-pressed="true">
+                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="scheme-option__text"><strong>Ember</strong><small>Terracotta and ochre</small></span>
+                <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <button class="scheme-option" type="button" data-scheme-option="moss" aria-pressed="false">
+                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="scheme-option__text"><strong>Moss</strong><small>Sage and wheat</small></span>
+                <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <button class="scheme-option" type="button" data-scheme-option="harbor" aria-pressed="false">
+                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="scheme-option__text"><strong>Harbor</strong><small>Muted teal and sand</small></span>
+                <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <button class="scheme-option" type="button" data-scheme-option="plum" aria-pressed="false">
+                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="scheme-option__text"><strong>Plum</strong><small>Dusty rose and amber</small></span>
+                <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <button class="scheme-option" type="button" data-scheme-option="graphite" aria-pressed="false">
+                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="scheme-option__text"><strong>Graphite</strong><small>Quiet and nearly monochrome</small></span>
+                <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+            </div>
+          </div>
+          <p class="sr-only" role="status" data-scheme-status></p>
+        </div>
         <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
           <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
           <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
@@ -222,7 +268,7 @@
           </div>
 
           <div class="feature__copy">
-            <p class="project__meta"><span class="project__num">01</span> Desktop environment</p>
+            <p class="project__meta"><span class="project__num">01</span><span class="project__meta-icon" aria-hidden="true">&#xF0379;</span>Desktop environment</p>
             <h3 id="project-cyan1de">cyan1de</h3>
             <p class="project__desc">A Hyprland and Quickshell desktop setup for Arch Linux. It has a floating panel, app launcher, lockscreen, on-screen display, settings app, and package store, with a quiet default look that stays out of the way.</p>
             <dl class="facts">
@@ -240,7 +286,7 @@
         <!-- the other four projects -->
         <div class="project-grid">
           <article class="project reveal" aria-labelledby="project-flint">
-            <p class="project__meta"><span class="project__num">02</span> USB imaging</p>
+            <p class="project__meta"><span class="project__num">02</span><span class="project__meta-icon" aria-hidden="true">&#xF129E;</span>USB imaging</p>
             <h3 id="project-flint" class="project__name project__name--icon">
               <img src="assets/img/flint-icon.png" width="40" height="40" alt="" decoding="async">
               flint
@@ -265,7 +311,7 @@
           </article>
 
           <article class="project reveal" style="--delay: 70ms" aria-labelledby="project-nexec">
-            <p class="project__meta"><span class="project__num">03</span> UEFI boot manager</p>
+            <p class="project__meta"><span class="project__num">03</span><span class="project__meta-icon" aria-hidden="true">&#xF061A;</span>UEFI boot manager</p>
             <h3 id="project-nexec" class="project__name">nexec</h3>
             <p class="project__desc">A lightweight UEFI boot manager for x86_64. It finds installed systems, shows a menu, and loads kernels, with plain text config files and boot counting that can fall back to another entry if something fails.</p>
             <dl class="facts">
@@ -281,7 +327,7 @@
           </article>
 
           <article class="project reveal" aria-labelledby="project-nexec-lgc">
-            <p class="project__meta"><span class="project__num">04</span> Legacy BIOS boot manager</p>
+            <p class="project__meta"><span class="project__num">04</span><span class="project__meta-icon" aria-hidden="true">&#xF0249;</span>Legacy BIOS boot manager</p>
             <h3 id="project-nexec-lgc" class="project__name">nexec-lgc</h3>
             <p class="project__desc">The legacy BIOS version of nexec. It fits in the MBR, finds installed Linux and Windows systems, shows a boot menu, and loads the kernel on older machines.</p>
             <dl class="facts">
@@ -296,7 +342,7 @@
           </article>
 
           <article class="project reveal" style="--delay: 70ms" aria-labelledby="project-hibrid">
-            <p class="project__meta"><span class="project__num">05</span> Package manager wrapper</p>
+            <p class="project__meta"><span class="project__num">05</span><span class="project__meta-icon" aria-hidden="true">&#xF03D3;</span>Package manager wrapper</p>
             <h3 id="project-hibrid" class="project__name">hibrid</h3>
             <p class="project__desc">One command-line tool for installing, removing, updating, and searching packages across different package managers, so you don't have to remember each one's flags.</p>
             <dl class="facts">

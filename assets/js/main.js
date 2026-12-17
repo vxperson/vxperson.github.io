@@ -4,14 +4,30 @@
 
   const root = document.documentElement;
   const THEME_KEY = 'vx-theme';
+  const SCHEME_KEY = 'vx-scheme';
+  const SCHEMES = ['ember', 'moss', 'harbor', 'plum', 'graphite'];
+  const SCHEME_NAMES = {
+    ember: 'Ember',
+    moss: 'Moss',
+    harbor: 'Harbor',
+    plum: 'Plum',
+    graphite: 'Graphite',
+  };
 
   /* ------------------------------------------------------------------------
-     Theme toggle
+     Theme toggle and color scheme picker
      ------------------------------------------------------------------------ */
 
   const themeToggle = document.querySelector('.theme-toggle');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const schemePicker = document.querySelector('.scheme-picker');
+  const schemeToggle = document.querySelector('.scheme-toggle');
+  const schemePop = document.getElementById('scheme-pop');
+  const schemeOptions = Array.from(document.querySelectorAll('[data-scheme-option]'));
+  const schemeStatus = document.querySelector('[data-scheme-status]');
+
   const currentTheme = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
+  const currentScheme = () => (SCHEMES.includes(root.dataset.scheme) ? root.dataset.scheme : 'ember');
 
   const syncThemeUI = () => {
     const theme = currentTheme();
@@ -22,11 +38,28 @@
       themeToggle.setAttribute('title', label);
     }
     if (themeMeta) {
-      themeMeta.setAttribute('content', theme === 'dark' ? '#12110f' : '#f4efe5');
+      const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+      themeMeta.setAttribute('content', bg || (theme === 'dark' ? '#12110f' : '#f4efe5'));
     }
   };
 
+  const syncSchemeUI = (announce = false) => {
+    const scheme = currentScheme();
+    schemeOptions.forEach((option) => {
+      option.setAttribute('aria-pressed', String(option.dataset.schemeOption === scheme));
+    });
+    if (announce && schemeStatus) {
+      schemeStatus.textContent = `${SCHEME_NAMES[scheme] || scheme} color scheme selected.`;
+    }
+  };
+
+  const setSchemePop = (open) => {
+    schemePop?.classList.toggle('is-open', open);
+    schemeToggle?.setAttribute('aria-expanded', String(open));
+  };
+
   syncThemeUI();
+  syncSchemeUI();
 
   themeToggle?.addEventListener('click', () => {
     const next = currentTheme() === 'dark' ? 'light' : 'dark';
@@ -39,8 +72,42 @@
     syncThemeUI();
   });
 
+  schemeToggle?.addEventListener('click', () => {
+    const open = !schemePop?.classList.contains('is-open');
+    if (open) setNav(false);
+    setSchemePop(open);
+  });
+
+  schemeOptions.forEach((option) => {
+    option.addEventListener('click', () => {
+      const next = option.dataset.schemeOption;
+      if (!SCHEMES.includes(next)) return;
+      root.dataset.scheme = next;
+      try {
+        localStorage.setItem(SCHEME_KEY, next);
+      } catch (err) {
+        /* storage disabled: scheme still switches for this page */
+      }
+      syncSchemeUI(true);
+      syncThemeUI();
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && schemePop?.classList.contains('is-open')) {
+      setSchemePop(false);
+      schemeToggle?.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (schemePop?.classList.contains('is-open') && schemePicker && !schemePicker.contains(event.target)) {
+      setSchemePop(false);
+    }
+  });
+
   const lightMq = window.matchMedia('(prefers-color-scheme: light)');
-  const onSchemeChange = (event) => {
+  const onSystemThemeChange = (event) => {
     let stored = null;
     try {
       stored = localStorage.getItem(THEME_KEY);
@@ -53,9 +120,9 @@
   };
 
   if (typeof lightMq.addEventListener === 'function') {
-    lightMq.addEventListener('change', onSchemeChange);
+    lightMq.addEventListener('change', onSystemThemeChange);
   } else if (typeof lightMq.addListener === 'function') {
-    lightMq.addListener(onSchemeChange);
+    lightMq.addListener(onSystemThemeChange);
   }
 
   /* ------------------------------------------------------------------------
@@ -82,7 +149,9 @@
   };
 
   navToggle?.addEventListener('click', () => {
-    setNav(!nav?.classList.contains('is-open'));
+    const open = !nav?.classList.contains('is-open');
+    if (open) setSchemePop(false);
+    setNav(open);
   });
 
   nav?.querySelectorAll('a').forEach((link) => {
