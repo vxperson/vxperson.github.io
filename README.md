@@ -32,53 +32,17 @@ python3 -m http.server 4173
 
 ## Publish with GitHub Pages
 
-This folder is already a git repository with an initial commit on `main`. Publishing takes four steps.
+### Status
 
-### 1. Create the GitHub repo and push
+- **Done:** repo created at `vxperson/vxperson.github.io`, site pushed to `main`, Pages enabled (`main` / root), Pages build finished, custom domain set to `vxperson.com`.
+- **Remaining:** point Cloudflare DNS at GitHub Pages (step 1 below), then enable HTTPS (step 2).
 
-The user-site repo must be named `vxperson.github.io` so `vxperson.com` can serve from the root.
+### 1. Point Cloudflare DNS at GitHub Pages (remaining)
 
-```bash
-cd ~/Projects/vxperson.com
-gh repo create vxperson.github.io --public --source=. --remote=origin --push
-```
+`vxperson.com` uses Cloudflare nameservers (`bob.ns.cloudflare.com`, `kim.ns.cloudflare.com`). In Cloudflare → `vxperson.com` → **DNS → Records**:
 
-Or create an empty public repo named `vxperson.github.io` on GitHub, then:
-
-```bash
-git remote add origin https://github.com/vxperson/vxperson.github.io.git
-git push -u origin main
-```
-
-### 2. Turn on Pages
-
-In the repo: **Settings → Pages → Build and deployment**
-
-- **Source:** Deploy from a branch
-- **Branch:** `main` / `/ (root)` → **Save**
-
-Or with the CLI:
-
-```bash
-gh api --method POST repos/vxperson/vxperson.github.io/pages \
-  -f 'source[branch]=main' -f 'source[path]=/' -f 'build_type=legacy'
-```
-
-### 3. Set the custom domain
-
-Still in **Settings → Pages → Custom domain**, enter `vxperson.com` and **Save**. The `CNAME` file in the repo already contains `vxperson.com`.
-
-CLI equivalent:
-
-```bash
-gh api --method PUT repos/vxperson/vxperson.github.io/pages -f 'cname=vxperson.com'
-```
-
-If GitHub shows a **DNS check** warning or a verification TXT record, add the exact TXT record it gives you in Cloudflare DNS. It usually looks like `_github-pages-challenge-vxperson` with a token value.
-
-### 4. Point Cloudflare DNS at GitHub Pages
-
-`vxperson.com` currently uses Cloudflare nameservers (`bob.ns.cloudflare.com`, `kim.ns.cloudflare.com`) and has iCloud MX + TXT records for mail. **Keep those MX and TXT records exactly as they are.** In Cloudflare → `vxperson.com` → **DNS → Records**:
+1. Delete the existing **A** and **AAAA** records for `vxperson.com` / `@` (they currently point at Cloudflare's proxy / parking setup). Leave everything else alone, especially **MX** (`mx01.mail.icloud.com`, `mx02.mail.icloud.com`) and **TXT** (`apple-domain=…`, `v=spf1 include:icloud.com ~all`).
+2. Add these records, all with proxy status **DNS only** (grey cloud):
 
 | Type | Name | Content | Proxy status |
 | --- | --- | --- | --- |
@@ -86,19 +50,13 @@ If GitHub shows a **DNS check** warning or a verification TXT record, add the ex
 | A | `@` | `185.199.109.153` | DNS only |
 | A | `@` | `185.199.110.153` | DNS only |
 | A | `@` | `185.199.111.153` | DNS only |
-| AAAA | `@` | `2606:50c0:8000::153` | DNS only |
-| AAAA | `@` | `2606:50c0:8001::153` | DNS only |
-| AAAA | `@` | `2606:50c0:8002::153` | DNS only |
-| AAAA | `@` | `2606:50c0:8003::153` | DNS only |
 | CNAME | `www` | `vxperson.github.io` | DNS only |
 
-Notes:
+If GitHub shows a **DNS check** warning or a verification TXT record under **Settings → Pages**, add the exact TXT record it gives you. It usually looks like `_github-pages-challenge-vxperson` with a token value.
 
-- The apex currently resolves to Cloudflare proxy IPs (`104.21.88.221`, `172.67.153.195`) and there is no `www` record currently. Remove/replace the old proxied apex A/AAAA records with the GitHub Pages records above, and make sure every new record is **DNS only** (grey cloud).
-- Leave **MX** (`mx01.mail.icloud.com`, `mx02.mail.icloud.com`) and **TXT** (`apple-domain=…`, `v=spf1 include:icloud.com ~all`) untouched. Do not switch nameservers, or iCloud mail will break.
-- DNS only is the simplest setup and lets GitHub issue/renew the TLS certificate cleanly. Once the certificate is active, you can optionally turn the orange cloud back on with SSL/TLS mode **Full (strict)**, but that is not required.
+Optional IPv6: add AAAA records for `@` with `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153` and `2606:50c0:8003::153`, also DNS only. The site works fine without them.
 
-### 5. Enable HTTPS and verify
+### 2. Enable HTTPS and verify
 
 Wait for DNS to propagate and GitHub to issue the certificate (usually minutes, occasionally up to an hour or two). Then enable **Enforce HTTPS** in **Settings → Pages**, or run:
 
