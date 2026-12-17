@@ -88,3 +88,5 @@ git push
 ```
 
 GitHub Pages redeploys automatically on every push to `main`.
+
+When you change `assets/css/styles.css` or `assets/js/main.js`, bump the `?v=3` version number on those URLs in `index.html` (and the CSS URL in `404.html`). GitHub Pages caches assets for about 10 minutes, so without a new version number a returning browser can pair the new HTML with the old CSS, which makes new components look unstyled. Bump it to `?v=4`, `?v=5`, and so on after each asset change.
