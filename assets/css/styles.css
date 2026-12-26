@@ -115,7 +115,8 @@ body {
   background: radial-gradient(520px circle at var(--mx, 50%) var(--my, -30%), color-mix(in srgb, var(--c1) 13%, transparent), transparent 70%);
 }
 /* Drawn by backdrop.js, back to front: drifting color, circuit traces, moving light */
-.backdrop { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+/* lvh: the size must not change when a phone's address bar slides away */
+.backdrop { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: -2; overflow: hidden; pointer-events: none; }
 .no-js .backdrop { background: radial-gradient(circle at 10% 10%, color-mix(in srgb, var(--c3) 24%, transparent), transparent 55%), radial-gradient(circle at 95% 90%, color-mix(in srgb, var(--c1) 22%, transparent), transparent 55%); }
 .backdrop canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 .backdrop canvas:nth-child(2) { height: auto; will-change: transform; }

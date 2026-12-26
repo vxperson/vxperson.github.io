@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>flint | a small USB imaging tool</title>
-  <meta name="description" content="flint writes Windows and Linux images to USB, or builds a multi-boot drive you can keep adding to.">
+  <meta name="description" content="flint writes Windows and Linux images to USB. It can also make a multi-boot drive that you keep adding ISOs to.">
   <meta name="author" content="vxperson">
   <meta name="theme-color" content="#06121f">
   <link rel="canonical" href="https://vxperson.com/flint/">
@@ -12,8 +12,8 @@
   <meta property="og:site_name" content="vxperson">
   <meta property="og:url" content="https://vxperson.com/flint/">
   <meta property="og:title" content="flint | a small USB imaging tool">
-  <meta property="og:description" content="flint writes Windows and Linux images to USB, or builds a multi-boot drive you can keep adding to.">
-  <meta property="og:image" content="https://vxperson.com/assets/img/og-image.png?v=6">
+  <meta property="og:description" content="flint writes Windows and Linux images to USB. It can also make a multi-boot drive that you keep adding ISOs to.">
+  <meta property="og:image" content="https://vxperson.com/assets/img/og-image.png?v=7">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -39,10 +39,10 @@
   </script>
   <link rel="preload" href="/assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jetbrains-mono-nerd-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=6">
-  <script src="/assets/js/scene.js?v=6" defer></script>
-  <script src="/assets/js/backdrop.js?v=6" defer></script>
-  <script src="/assets/js/main.js?v=6" defer></script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=7">
+  <script src="/assets/js/scene.js?v=7" defer></script>
+  <script src="/assets/js/backdrop.js?v=7" defer></script>
+  <script src="/assets/js/main.js?v=7" defer></script>
 </head>
 <body>
   <div class="backdrop" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas></div>
@@ -125,20 +125,20 @@
       <section class="hero hero--product">
         <div class="container">
           <h1 style="view-transition-name:app-flint">flint</h1>
-          <p class="hero__line">Turn an ISO into a drive that boots.</p>
-          <p class="lede">flint writes Windows and Linux images to USB, or builds a multi-boot drive you can keep adding to.</p>
-          <div><div class="actions"><a class="btn btn--solid" href="https://github.com/vxperson/flint/releases/download/v2.2.2/flint-v2.2.2_linux">Linux <small>15.3 MB</small> <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></a><a class="btn" href="https://github.com/vxperson/flint/releases/download/v2.2.2/flint-v2.2.2_win.exe">Windows <small>9.8 MB</small> <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></a><a class="btn" href="https://github.com/vxperson/flint" target="_blank" rel="noopener noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></div><p class="note">Version 2.2.2. Flashing erases the target drive.</p></div>
+          <p class="hero__line">Put an ISO on a USB stick and boot it.</p>
+          <p class="lede">flint writes Windows and Linux images to USB. It can also make a multi-boot drive that you keep adding ISOs to.</p>
+          <div><div class="actions"><a class="btn btn--solid" href="https://github.com/vxperson/flint/releases/download/v2.2.2/flint-v2.2.2_linux">Linux <small>15.3 MB</small> <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></a><a class="btn" href="https://github.com/vxperson/flint/releases/download/v2.2.2/flint-v2.2.2_win.exe">Windows <small>9.8 MB</small> <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></a><a class="btn" href="https://github.com/vxperson/flint" target="_blank" rel="noopener noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></div><p class="note">Version 2.2.2. Flashing wipes the drive, so make sure you pick the right one.</p></div>
         </div>
       </section>
     </div>
     <section class="scene" data-scene="3" data-beat="2" style="--len:4">
       <div class="scene__pin"><div class="container scene__grid">
         <div class="scene__text">
-          <h2>From file to drive.</h2>
+          <h2>How flashing works.</h2>
           <ol class="beats">
-            <li>Pick your ISO and the drive you want to use.</li>
-            <li>Type the device name to confirm, so the wrong disk stays safe.</li>
-            <li class=is-on>flint writes the image, and Linux images can be verified afterwards.</li>
+            <li>Pick an ISO and a USB drive.</li>
+            <li>Type the drive's device name, so you don't wipe the wrong one by accident.</li>
+            <li class=is-on>flint writes the image. If it was a Linux one, it can check the result too.</li>
           </ol>
         </div>
         <div class="art" aria-hidden="true"><div class="iso"></div><div class="drive"></div><i class="bit" style="--x:8.0;--y:31.0;--u:58.6;--v:79.2;--d:0.046;--k:4;--lift:40"></i><i class="bit" style="--x:13.0;--y:31.0;--u:63.8;--v:79.2;--d:0.066;--k:4;--lift:35"></i><i class="bit" style="--x:18.0;--y:31.0;--u:69.0;--v:79.2;--d:0.076;--k:4;--lift:54"></i><i class="bit" style="--x:23.0;--y:31.0;--u:74.2;--v:79.2;--d:0.079;--k:4;--lift:63"></i><i class="bit" style="--x:28.0;--y:31.0;--u:79.4;--v:79.2;--d:0.091;--k:4;--lift:58"></i><i class="bit" style="--x:33.0;--y:31.0;--u:84.6;--v:79.2;--d:0.104;--k:4;--lift:36"></i><i class="bit" style="--x:8.0;--y:36.0;--u:58.6;--v:73.6;--d:0.123;--k:4;--lift:84"></i><i class="bit" style="--x:13.0;--y:36.0;--u:63.8;--v:73.6;--d:0.130;--k:4;--lift:45"></i><i class="bit" style="--x:18.0;--y:36.0;--u:69.0;--v:73.6;--d:0.153;--k:4;--lift:92"></i><i class="bit" style="--x:23.0;--y:36.0;--u:74.2;--v:73.6;--d:0.164;--k:4;--lift:56"></i><i class="bit" style="--x:28.0;--y:36.0;--u:79.4;--v:73.6;--d:0.185;--k:4;--lift:33"></i><i class="bit" style="--x:33.0;--y:36.0;--u:84.6;--v:73.6;--d:0.195;--k:4;--lift:49"></i><i class="bit" style="--x:8.0;--y:41.0;--u:58.6;--v:68.0;--d:0.193;--k:4;--lift:38"></i><i class="bit" style="--x:13.0;--y:41.0;--u:63.8;--v:68.0;--d:0.209;--k:4;--lift:83"></i><i class="bit" style="--x:18.0;--y:41.0;--u:69.0;--v:68.0;--d:0.219;--k:4;--lift:68"></i><i class="bit" style="--x:23.0;--y:41.0;--u:74.2;--v:68.0;--d:0.240;--k:4;--lift:54"></i><i class="bit" style="--x:28.0;--y:41.0;--u:79.4;--v:68.0;--d:0.251;--k:4;--lift:34"></i><i class="bit" style="--x:33.0;--y:41.0;--u:84.6;--v:68.0;--d:0.254;--k:4;--lift:43"></i><i class="bit" style="--x:8.0;--y:46.0;--u:58.6;--v:62.4;--d:0.279;--k:4;--lift:58"></i><i class="bit" style="--x:13.0;--y:46.0;--u:63.8;--v:62.4;--d:0.284;--k:4;--lift:68"></i><i class="bit" style="--x:18.0;--y:46.0;--u:69.0;--v:62.4;--d:0.299;--k:4;--lift:49"></i><i class="bit" style="--x:23.0;--y:46.0;--u:74.2;--v:62.4;--d:0.318;--k:4;--lift:75"></i><i class="bit" style="--x:28.0;--y:46.0;--u:79.4;--v:62.4;--d:0.320;--k:4;--lift:67"></i><i class="bit" style="--x:33.0;--y:46.0;--u:84.6;--v:62.4;--d:0.338;--k:4;--lift:87"></i><i class="bit" style="--x:8.0;--y:51.0;--u:58.6;--v:56.8;--d:0.355;--k:4;--lift:49"></i><i class="bit" style="--x:13.0;--y:51.0;--u:63.8;--v:56.8;--d:0.372;--k:4;--lift:38"></i><i class="bit" style="--x:18.0;--y:51.0;--u:69.0;--v:56.8;--d:0.373;--k:4;--lift:79"></i><i class="bit" style="--x:23.0;--y:51.0;--u:74.2;--v:56.8;--d:0.381;--k:4;--lift:62"></i><i class="bit" style="--x:28.0;--y:51.0;--u:79.4;--v:56.8;--d:0.391;--k:4;--lift:73"></i><i class="bit" style="--x:33.0;--y:51.0;--u:84.6;--v:56.8;--d:0.418;--k:4;--lift:67"></i><i class="bit" style="--x:8.0;--y:56.0;--u:58.6;--v:51.2;--d:0.433;--k:4;--lift:50"></i><i class="bit" style="--x:13.0;--y:56.0;--u:63.8;--v:51.2;--d:0.441;--k:4;--lift:69"></i><i class="bit" style="--x:18.0;--y:56.0;--u:69.0;--v:51.2;--d:0.452;--k:4;--lift:60"></i><i class="bit" style="--x:23.0;--y:56.0;--u:74.2;--v:51.2;--d:0.469;--k:4;--lift:91"></i><i class="bit" style="--x:28.0;--y:56.0;--u:79.4;--v:51.2;--d:0.474;--k:4;--lift:73"></i><i class="bit" style="--x:33.0;--y:56.0;--u:84.6;--v:51.2;--d:0.479;--k:4;--lift:76"></i><i class="bit" style="--x:8.0;--y:61.0;--u:58.6;--v:45.6;--d:0.503;--k:4;--lift:95"></i><i class="bit" style="--x:13.0;--y:61.0;--u:63.8;--v:45.6;--d:0.519;--k:4;--lift:48"></i><i class="bit" style="--x:18.0;--y:61.0;--u:69.0;--v:45.6;--d:0.523;--k:4;--lift:73"></i><i class="bit" style="--x:23.0;--y:61.0;--u:74.2;--v:45.6;--d:0.528;--k:4;--lift:60"></i><i class="bit" style="--x:28.0;--y:61.0;--u:79.4;--v:45.6;--d:0.543;--k:4;--lift:38"></i><i class="bit" style="--x:33.0;--y:61.0;--u:84.6;--v:45.6;--d:0.554;--k:4;--lift:80"></i><i class="bit" style="--x:8.0;--y:66.0;--u:58.6;--v:40.0;--d:0.568;--k:4;--lift:46"></i><i class="bit" style="--x:13.0;--y:66.0;--u:63.8;--v:40.0;--d:0.585;--k:4;--lift:87"></i><i class="bit" style="--x:18.0;--y:66.0;--u:69.0;--v:40.0;--d:0.592;--k:4;--lift:59"></i><i class="bit" style="--x:23.0;--y:66.0;--u:74.2;--v:40.0;--d:0.613;--k:4;--lift:87"></i><i class="bit" style="--x:28.0;--y:66.0;--u:79.4;--v:40.0;--d:0.631;--k:4;--lift:86"></i><i class="bit" style="--x:33.0;--y:66.0;--u:84.6;--v:40.0;--d:0.633;--k:4;--lift:57"></i><span class="art__label" style="left:4%;top:77%">linux.iso</span></div>
@@ -146,22 +146,22 @@
     </section>
     <section class="section">
       <div class="container">
-        <h2 class="reveal">Three modes. That's the whole app.</h2>
+        <h2 class="reveal">It does three things.</h2>
         <div class="modes">
-          <div class="mode reveal"><h3>Windows USB</h3><p>Write a Windows installer with your choice of partition scheme and file system. On Linux you can also add GRUB for legacy BIOS boot.</p></div>
-          <div class="mode reveal"><h3>Linux USB</h3><p>Write a distribution image straight to the drive and check it with SHA256 afterwards. Compressed .xz, .lzma and .zip images work too.</p></div>
-          <div class="mode reveal"><h3>Multi-Boot</h3><p>Prepare a drive once, then keep as many ISOs on it as you have room for.</p></div>
+          <div class="mode reveal"><h3>Windows USB</h3><p>Makes a Windows installer. You choose the partition scheme and file system, and on Linux you can add GRUB for legacy BIOS boot.</p></div>
+          <div class="mode reveal"><h3>Linux USB</h3><p>Writes a distro image straight to the drive and can check it with SHA256 afterwards. Compressed .xz, .lzma and .zip images are fine too.</p></div>
+          <div class="mode reveal"><h3>Multi-Boot</h3><p>Set up a drive once, then keep as many ISOs on it as will fit.</p></div>
         </div>
       </div>
     </section>
     <section class="scene scene--flip" data-scene="3" data-beat="2" style="--len:4">
       <div class="scene__pin"><div class="container scene__grid">
         <div class="scene__text">
-          <h2>Just drop them in.</h2>
+          <h2>One stick, lots of ISOs.</h2>
           <ol class="beats">
             <li>Set up the drive once.</li>
-            <li>Drag ISOs onto it from flint or any file manager.</li>
-            <li class=is-on>Update the boot menu and each ISO gets its own entry.</li>
+            <li>Drag your ISOs onto it, in flint or any file manager.</li>
+            <li class=is-on>Update the boot menu, and every ISO shows up in it.</li>
           </ol>
         </div>
         <div class="art" aria-hidden="true"><div class="drive drive--big"></div><div class="drop" style="--v:38.0;--d:0.02;--r:-14deg">ubuntu.iso</div><div class="drop" style="--v:49.5;--d:0.19;--r:11deg">fedora.iso</div><div class="drop" style="--v:61.0;--d:0.36;--r:-9deg">debian.iso</div><div class="drop" style="--v:72.5;--d:0.53;--r:16deg">arch.iso</div></div>
@@ -169,13 +169,13 @@
     </section>
     <section class="section">
       <div class="container split">
-        <div class="reveal"><h2>What runs where.</h2><p class="lede">Multi-Boot needs <code>dosfstools</code>. Install <code>grub</code> as well to get the boot menu.</p></div>
+        <div class="reveal"><h2>What works on your system.</h2><p class="lede">Multi-Boot needs <code>dosfstools</code>. You'll also want <code>grub</code> for the boot menu.</p></div>
         <div class="reveal"><div class="table" tabindex="0"><table><thead><tr><th scope=col></th><th scope=col>Linux</th><th scope=col>Windows</th><th scope=col>macOS</th></tr></thead><tbody><tr><th scope="row">Windows ISO</th><td class=yes>Yes</td><td class=yes>Yes</td><td>No</td></tr><tr><th scope="row">Linux ISO</th><td class=yes>Yes</td><td class=yes>Yes</td><td class=yes>Yes</td></tr><tr><th scope="row">GRUB for legacy BIOS</th><td class=yes>Yes</td><td>No</td><td>No</td></tr><tr><th scope="row">Multi-Boot</th><td class=yes>Yes</td><td>No</td><td>No</td></tr></tbody></table></div></div>
       </div>
     </section>
     <section class="section">
       <div class="container split">
-        <div class="reveal"><h2>Build it yourself.</h2><p class="lede">You need Rust and Cargo.</p></div>
+        <div class="reveal"><h2>Build it yourself.</h2><p class="lede">You'll need Rust and Cargo.</p></div>
         <div class="reveal"><div class="code"><pre tabindex="0"><code>git clone https://github.com/vxperson/flint
 cd flint
 cargo build --release</code></pre><button type="button" class="code__copy" data-copy>Copy</button></div></div>

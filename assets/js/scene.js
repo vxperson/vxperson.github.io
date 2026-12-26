@@ -235,7 +235,8 @@ void main(){
   resize();
   root.classList.add('webgl');
   new MutationObserver(() => { readColors(); run(); }).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-scheme'] });
-  new ResizeObserver(() => { resize(); run(); }).observe(canvas);
+  // Resizing wipes the canvas, so redraw before the browser paints or it flickers
+  new ResizeObserver(() => { resize(); draw(still.matches ? 4 : last / 1000); run(); }).observe(canvas);
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; last = performance.now(); run(); }).observe(canvas);
   document.addEventListener('visibilitychange', () => { last = performance.now(); run(); });
   still.addEventListener('change', run);

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>nexec | a lightweight UEFI boot manager</title>
-  <meta name="description" content="nexec is a UEFI boot manager for x86_64. It finds what you have installed, shows a menu and loads it.">
+  <meta name="description" content="nexec is a UEFI boot manager for x86_64. It finds what you have installed, shows you a menu and boots the one you pick.">
   <meta name="author" content="vxperson">
   <meta name="theme-color" content="#06121f">
   <link rel="canonical" href="https://vxperson.com/nexec/">
@@ -12,8 +12,8 @@
   <meta property="og:site_name" content="vxperson">
   <meta property="og:url" content="https://vxperson.com/nexec/">
   <meta property="og:title" content="nexec | a lightweight UEFI boot manager">
-  <meta property="og:description" content="nexec is a UEFI boot manager for x86_64. It finds what you have installed, shows a menu and loads it.">
-  <meta property="og:image" content="https://vxperson.com/assets/img/og-image.png?v=6">
+  <meta property="og:description" content="nexec is a UEFI boot manager for x86_64. It finds what you have installed, shows you a menu and boots the one you pick.">
+  <meta property="og:image" content="https://vxperson.com/assets/img/og-image.png?v=7">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -39,10 +39,10 @@
   </script>
   <link rel="preload" href="/assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jetbrains-mono-nerd-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=6">
-  <script src="/assets/js/scene.js?v=6" defer></script>
-  <script src="/assets/js/backdrop.js?v=6" defer></script>
-  <script src="/assets/js/main.js?v=6" defer></script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=7">
+  <script src="/assets/js/scene.js?v=7" defer></script>
+  <script src="/assets/js/backdrop.js?v=7" defer></script>
+  <script src="/assets/js/main.js?v=7" defer></script>
 </head>
 <body>
   <div class="backdrop" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas></div>
@@ -125,8 +125,8 @@
       <section class="hero hero--product">
         <div class="container">
           <h1 style="view-transition-name:app-nexec">nexec</h1>
-          <p class="hero__line">Power on, pick a system, go.</p>
-          <p class="lede">nexec is a UEFI boot manager for x86_64. It finds what you have installed, shows a menu and loads it.</p>
+          <p class="hero__line">Turn it on, pick a system, done.</p>
+          <p class="lede">nexec is a UEFI boot manager for x86_64. It finds what you have installed, shows you a menu and boots the one you pick.</p>
           <div><div class="actions"><a class="btn btn--solid" href="#install">Install <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a><a class="btn" href="https://github.com/vxperson/nexec" target="_blank" rel="noopener noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></div><p class="note">Version 2.3.0.</p></div>
         </div>
       </section>
@@ -134,11 +134,11 @@
     <section class="scene" data-scene="3" data-beat="2" style="--len:4">
       <div class="scene__pin"><div class="container scene__grid">
         <div class="scene__text">
-          <h2>It already knows what you have.</h2>
+          <h2>It finds your systems for you.</h2>
           <ol class="beats">
-            <li>nexec scans the EFI partition for Windows, Linux kernels, unified kernel images and Boot Loader Spec entries.</li>
-            <li>Everything it finds goes into one menu.</li>
-            <li class=is-on>Choose with the arrow keys, or let the timer start your default.</li>
+            <li>nexec looks through the EFI partition for Windows, Linux kernels, unified kernel images and Boot Loader Spec entries.</li>
+            <li>Whatever it finds goes into one menu.</li>
+            <li class=is-on>Pick one with the arrow keys, or just wait and it'll start your default.</li>
           </ol>
         </div>
         <div class="art" aria-hidden="true"><div class="screen"><ul class="found"><li class="at" style="--a:0.08"><span>\EFI\Microsoft\Boot\bootmgfw.efi</span><b>Windows</b></li><li class="at" style="--a:0.16"><span>\vmlinuz-linux</span><b>Linux</b></li><li class="at" style="--a:0.24"><span>\EFI\Linux\*.efi</span><b>UKI</b></li><li class="at" style="--a:0.32"><span>\loader\entries\*.conf</span><b>BLS</b></li></ul><ul class="menu"><li class="at" style="--a:.44">Arch Linux</li><li class="at" style="--a:.49">Windows</li></ul><div class="bar at" style="--a:.6"><i></i></div></div></div>
@@ -149,10 +149,10 @@
         <div class="scene__text">
           <h2>A bad kernel gets three strikes.</h2>
           <ol class="beats">
-            <li>Give an entry a number of tries by adding it to the file name.</li>
-            <li>Each attempt uses one up.</li>
-            <li>If the system comes up, mark the entry good and the counter goes away.</li>
-            <li class=is-on>If it never does, nexec hides the entry and tries the next one.</li>
+            <li>Put a number of tries in an entry's file name.</li>
+            <li>Every boot attempt uses one up.</li>
+            <li>If the system starts fine, mark the entry good and the counter disappears.</li>
+            <li class=is-on>If it runs out of tries, nexec hides the entry and moves on to the next one.</li>
           </ol>
         </div>
         <div class="art count" aria-hidden="true"><div class="count__reel"><span>3</span><span>2</span><span>1</span><span>0</span></div><p class="count__file"><span>arch+3.conf</span><span>arch+2.conf</span><span>arch+1.conf</span><span>Next entry: windows.conf</span></p></div>
@@ -160,7 +160,7 @@
     </section>
     <section class="section" id="install">
       <div class="container split">
-        <div class="reveal"><h2>Install.</h2><p class="lede">Then reboot and choose nexec in your UEFI boot menu. Add <code>--sign</code> to sign it for Secure Boot.</p><p class="note">Older computer without UEFI? Use <a href="/nexec-lgc/">nexec-lgc</a>.</p></div>
+        <div class="reveal"><h2>Install.</h2><p class="lede">Then reboot and pick nexec in your UEFI boot menu. If you use Secure Boot, add <code>--sign</code> to sign it.</p><p class="note">No UEFI on your computer? Use <a href="/nexec-lgc/">nexec-lgc</a> instead.</p></div>
         <div class="reveal"><div class="code"><pre tabindex="0"><code>curl -LO https://github.com/vxperson/nexec/releases/latest/download/nexec
 chmod +x nexec
 sudo ./nexec install</code></pre><button type="button" class="code__copy" data-copy>Copy</button></div></div>
@@ -168,7 +168,7 @@ sudo ./nexec install</code></pre><button type="button" class="code__copy" data-c
     </section>
     <section class="section">
       <div class="container split">
-        <div class="reveal"><h2>Plain text, all of it.</h2><p class="lede">Each system is one small file. Edit it with <code>nexec entry edit</code> or whatever editor you like.</p></div>
+        <div class="reveal"><h2>The config is just text files.</h2><p class="lede">There's one small file per system. Edit it with <code>nexec entry edit</code> or whatever editor you like.</p></div>
         <div class="reveal"><div class="code"><pre tabindex="0"><code>title = Arch Linux
 efi = \vmlinuz-linux
 options = root=UUID=your-uuid rw quiet

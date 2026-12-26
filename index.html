@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>vxperson | low-level tools, mostly in Rust</title>
-  <meta name="description" content="vxperson builds open-source, low-level tools: the cyan1de Linux desktop, the hibrid package wrapper, the nexec boot managers and the flint USB imager.">
+  <meta name="description" content="I make low-level tools, mostly in Rust: a Linux desktop, a package manager wrapper, two boot managers and a USB imaging tool. All open source.">
   <meta name="author" content="vxperson">
   <meta name="theme-color" content="#06121f">
   <link rel="canonical" href="https://vxperson.com/">
@@ -12,8 +12,8 @@
   <meta property="og:site_name" content="vxperson">
   <meta property="og:url" content="https://vxperson.com/">
   <meta property="og:title" content="vxperson | low-level tools, mostly in Rust">
-  <meta property="og:description" content="vxperson builds open-source, low-level tools: the cyan1de Linux desktop, the hibrid package wrapper, the nexec boot managers and the flint USB imager.">
-  <meta property="og:image" content="https://vxperson.com/assets/img/og-image.png?v=6">
+  <meta property="og:description" content="I make low-level tools, mostly in Rust: a Linux desktop, a package manager wrapper, two boot managers and a USB imaging tool. All open source.">
+  <meta property="og:image" content="https://vxperson.com/assets/img/og-image.png?v=7">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -39,10 +39,10 @@
   </script>
   <link rel="preload" href="/assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jetbrains-mono-nerd-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=6">
-  <script src="/assets/js/scene.js?v=6" defer></script>
-  <script src="/assets/js/backdrop.js?v=6" defer></script>
-  <script src="/assets/js/main.js?v=6" defer></script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=7">
+  <script src="/assets/js/scene.js?v=7" defer></script>
+  <script src="/assets/js/backdrop.js?v=7" defer></script>
+  <script src="/assets/js/main.js?v=7" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -138,7 +138,7 @@
       <section class="hero">
         <div class="container">
           <h1>vxperson</h1>
-          <p class="lede">I build low-level tools, mostly in Rust. Together they cover a computer from the boot drive up to the desktop, and all of it is open source.</p>
+          <p class="lede">Hi! I make low-level stuff, mostly in Rust: a USB imaging tool, two boot managers, a package tool and a whole desktop. It's all open source.</p>
           <nav class="index" aria-label="Projects">
             <ul>
             <li><a href="/cyan1de/" data-layer="4"><strong>cyan1de</strong><span>The desktop</span></a></li>
@@ -152,44 +152,44 @@
       </section>
       <section id="projects" aria-labelledby="projects-title">
         <div class="container">
-          <h2 class="layers__title reveal" id="projects-title">Five projects, one per layer.</h2>
+          <h2 class="layers__title reveal" id="projects-title">Here's what I've been building.</h2>
         <article class="layer" data-layer="4">
           <div class="layer__copy">
             <h3 style="view-transition-name:app-cyan1de">cyan1de</h3>
-            <p class="layer__line">Your whole desktop, already set up.</p>
-            <p>Hyprland and Quickshell on Arch Linux, with a panel, launcher, settings app, file manager and package store that all belong together.</p>
+            <p class="layer__line">A Linux desktop that's ready when you log in.</p>
+            <p>It's Hyprland and Quickshell on Arch, with a panel, launcher, settings app, file manager and store that actually look like they belong together.</p>
             <div class="actions"><a class="btn btn--solid" href="/cyan1de/">Explore cyan1de <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
           </div>
         </article>
         <article class="layer" data-layer="3">
           <div class="layer__copy">
             <h3 style="view-transition-name:app-hibrid">hibrid</h3>
-            <p class="layer__line">One command for every package manager.</p>
-            <p>Install, remove, update, list and search with the same words on apt, pacman, dnf, emerge, brew and winget.</p>
+            <p class="layer__line">Stop memorizing package manager commands.</p>
+            <p>hibrid gives apt, pacman, dnf, emerge, brew and winget the same few commands, so you can install things without looking up the flags again.</p>
             <div class="actions"><a class="btn btn--solid" href="/hibrid/">Explore hibrid <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
           </div>
         </article>
         <article class="layer" data-layer="2">
           <div class="layer__copy">
             <h3 style="view-transition-name:app-nexec">nexec</h3>
-            <p class="layer__line">Power on, pick a system, go.</p>
-            <p>It finds the systems on your machine, shows a menu and loads the kernel. If a new kernel fails to start, it can fall back to another entry.</p>
+            <p class="layer__line">Turn it on, pick a system, done.</p>
+            <p>nexec finds what you have installed, shows you a menu and boots the one you pick. If a new kernel won't start, it can fall back to another entry.</p>
             <div class="actions"><a class="btn btn--solid" href="/nexec/">Explore nexec <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
           </div>
         </article>
         <article class="layer" data-layer="1">
           <div class="layer__copy">
             <h3 style="view-transition-name:app-nexec-lgc">nexec-lgc</h3>
-            <p class="layer__line">The same idea, for machines before UEFI.</p>
-            <p>A boot menu for older x86 computers, written in Rust and Assembly and started from the first sector of the disk.</p>
+            <p class="layer__line">Like nexec, but for older PCs.</p>
+            <p>Computers from before UEFI need a boot menu too. This one's written in Rust and Assembly, and it starts from the very first sector of the disk.</p>
             <div class="actions"><a class="btn btn--solid" href="/nexec-lgc/">Explore nexec-lgc <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
           </div>
         </article>
         <article class="layer" data-layer="0">
           <div class="layer__copy">
             <h3 style="view-transition-name:app-flint">flint</h3>
-            <p class="layer__line">Turn an ISO into a drive that boots.</p>
-            <p>Write Windows and Linux images to USB, or build one drive that holds many ISOs and lets you choose at startup.</p>
+            <p class="layer__line">Put an ISO on a USB stick and boot it.</p>
+            <p>It writes Windows and Linux images. You can also make one stick that holds a bunch of ISOs and pick between them when you boot.</p>
             <div class="actions"><a class="btn btn--solid" href="/flint/">Explore flint <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
           </div>
         </article>
@@ -198,17 +198,17 @@
     </div>
     <section class="section about" id="about" data-drift aria-label="About">
       <div class="container">
-        <p class="about__text" style="--n:44"><span style="--i:0">I</span> <span style="--i:1">build</span> <span style="--i:2">whatever</span> <span style="--i:3">I</span> <span style="--i:4">feel</span> <span style="--i:5">like</span> <span style="--i:6">building,</span> <span style="--i:7">then</span> <span style="--i:8">make</span> <span style="--i:9">it</span> <span style="--i:10">run</span> <span style="--i:11">in</span> <span style="--i:12">as</span> <span style="--i:13">many</span> <span style="--i:14">places</span> <span style="--i:15">as</span> <span style="--i:16">I</span> <span style="--i:17">can.</span> <span style="--i:18">I</span> <span style="--i:19">like</span> <span style="--i:20">the</span> <span style="--i:21">part</span> <span style="--i:22">of</span> <span style="--i:23">a</span> <span style="--i:24">computer</span> <span style="--i:25">most</span> <span style="--i:26">people</span> <span style="--i:27">never</span> <span style="--i:28">see:</span> <span style="--i:29">boot</span> <span style="--i:30">managers,</span> <span style="--i:31">disk</span> <span style="--i:32">images,</span> <span style="--i:33">and</span> <span style="--i:34">the</span> <span style="--i:35">small</span> <span style="--i:36">details</span> <span style="--i:37">that</span> <span style="--i:38">decide</span> <span style="--i:39">whether</span> <span style="--i:40">it</span> <span style="--i:41">starts</span> <span style="--i:42">at</span> <span style="--i:43">all.</span></p>
+        <p class="about__text" style="--n:48"><span style="--i:0">I</span> <span style="--i:1">build</span> <span style="--i:2">whatever</span> <span style="--i:3">I</span> <span style="--i:4">feel</span> <span style="--i:5">like</span> <span style="--i:6">building,</span> <span style="--i:7">then</span> <span style="--i:8">try</span> <span style="--i:9">to</span> <span style="--i:10">get</span> <span style="--i:11">it</span> <span style="--i:12">running</span> <span style="--i:13">in</span> <span style="--i:14">as</span> <span style="--i:15">many</span> <span style="--i:16">places</span> <span style="--i:17">as</span> <span style="--i:18">I</span> <span style="--i:19">can.</span> <span style="--i:20">I</span> <span style="--i:21">like</span> <span style="--i:22">the</span> <span style="--i:23">parts</span> <span style="--i:24">of</span> <span style="--i:25">a</span> <span style="--i:26">computer</span> <span style="--i:27">most</span> <span style="--i:28">people</span> <span style="--i:29">never</span> <span style="--i:30">see,</span> <span style="--i:31">like</span> <span style="--i:32">boot</span> <span style="--i:33">managers,</span> <span style="--i:34">disk</span> <span style="--i:35">images</span> <span style="--i:36">and</span> <span style="--i:37">all</span> <span style="--i:38">the</span> <span style="--i:39">little</span> <span style="--i:40">things</span> <span style="--i:41">that</span> <span style="--i:42">decide</span> <span style="--i:43">whether</span> <span style="--i:44">it</span> <span style="--i:45">starts</span> <span style="--i:46">at</span> <span style="--i:47">all.</span></p>
         <div class="about__more reveal">
-          <div><h3>What I use</h3><p>Rust first. Then QML, Lua, Shell and Python, on Linux with Hyprland.</p></div>
-          <div><h3>How it gets done</h3><p>Mostly stubbornness, plus some pure luck. Everything is open source because that's the future I want.</p></div>
+          <div><h3>What I use</h3><p>Mostly Rust, plus some QML, Lua, Shell and Python. I'm on Linux with Hyprland.</p></div>
+          <div><h3>How it gets done</h3><p>Mostly stubbornness, plus some pure luck. It's all open source because that's the future I want.</p></div>
         </div>
       </div>
     </section>
     <section class="section outro">
       <div class="container reveal">
-        <h2>Read the code.</h2>
-        <p class="lede">Every project is public and MIT-licensed. Issues and pull requests are welcome.</p>
+        <h2>Have a look around.</h2>
+        <p class="lede">Everything is on GitHub under the MIT license. If something breaks or you have an idea, open an issue or send a pull request.</p>
         <div class="actions"><a class="btn btn--solid" href="https://github.com/vxperson" target="_blank" rel="noopener noreferrer">github.com/vxperson <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></div>
       </div>
     </section>

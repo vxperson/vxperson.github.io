@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>hibrid | one command for every package manager</title>
-  <meta name="description" content="hibrid puts a single set of commands in front of whichever package manager your system uses.">
+  <meta name="description" content="hibrid gives you one set of commands that works with whatever package manager your system uses.">
   <meta name="author" content="vxperson">
   <meta name="theme-color" content="#06121f">
   <link rel="canonical" href="https://vxperson.com/hibrid/">
@@ -12,8 +12,8 @@
   <meta property="og:site_name" content="vxperson">
   <meta property="og:url" content="https://vxperson.com/hibrid/">
   <meta property="og:title" content="hibrid | one command for every package manager">
-  <meta property="og:description" content="hibrid puts a single set of commands in front of whichever package manager your system uses.">
-  <meta property="og:image" content="https://vxperson.com/assets/img/og-image.png?v=6">
+  <meta property="og:description" content="hibrid gives you one set of commands that works with whatever package manager your system uses.">
+  <meta property="og:image" content="https://vxperson.com/assets/img/og-image.png?v=7">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -39,10 +39,10 @@
   </script>
   <link rel="preload" href="/assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jetbrains-mono-nerd-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=6">
-  <script src="/assets/js/scene.js?v=6" defer></script>
-  <script src="/assets/js/backdrop.js?v=6" defer></script>
-  <script src="/assets/js/main.js?v=6" defer></script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=7">
+  <script src="/assets/js/scene.js?v=7" defer></script>
+  <script src="/assets/js/backdrop.js?v=7" defer></script>
+  <script src="/assets/js/main.js?v=7" defer></script>
 </head>
 <body>
   <div class="backdrop" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas></div>
@@ -125,20 +125,20 @@
       <section class="hero hero--product">
         <div class="container">
           <h1 style="view-transition-name:app-hibrid">hibrid</h1>
-          <p class="hero__line">One command for every package manager.</p>
-          <p class="lede">hibrid puts a single set of commands in front of whichever package manager your system uses.</p>
-          <div><div class="actions"><a class="btn btn--solid" href="#install">Build it <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a><a class="btn" href="https://github.com/vxperson/hibrid" target="_blank" rel="noopener noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></div><p class="note">No release yet.</p></div>
+          <p class="hero__line">Stop memorizing package manager commands.</p>
+          <p class="lede">hibrid gives you one set of commands that works with whatever package manager your system uses.</p>
+          <div><div class="actions"><a class="btn btn--solid" href="#install">Build it <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a><a class="btn" href="https://github.com/vxperson/hibrid" target="_blank" rel="noopener noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></div><p class="note">No release yet, so you'll have to build it.</p></div>
         </div>
       </section>
     </div>
     <section class="scene" data-scene="3" data-beat="2" style="--len:4">
       <div class="scene__pin"><div class="container scene__grid">
         <div class="scene__text">
-          <h2>Seven tools go in. One comes out.</h2>
+          <h2>Seven package managers, one command.</h2>
           <ol class="beats">
-            <li>Every system has its own package manager, and every one has its own flags.</li>
-            <li>hibrid detects which one you have, with nothing to configure.</li>
-            <li class=is-on>You type the same thing everywhere.</li>
+            <li>Every system has its own package manager, and they all do things a little differently.</li>
+            <li>hibrid figures out which one you have. You don't need to set anything up.</li>
+            <li class=is-on>After that, you type the same thing everywhere.</li>
           </ol>
         </div>
         <div class="art merge" aria-hidden="true"><svg viewBox="0 0 100 100"><path pathLength="1" style="--i:0" d="M0 8 H14 C38 8 34 50 58 50"/><path pathLength="1" style="--i:1" d="M0 22 H14 C38 22 34 50 58 50"/><path pathLength="1" style="--i:2" d="M0 36 H14 C38 36 34 50 58 50"/><path pathLength="1" style="--i:3" d="M0 50 H14 C38 50 34 50 58 50"/><path pathLength="1" style="--i:4" d="M0 64 H14 C38 64 34 50 58 50"/><path pathLength="1" style="--i:5" d="M0 78 H14 C38 78 34 50 58 50"/><path pathLength="1" style="--i:6" d="M0 92 H14 C38 92 34 50 58 50"/><path pathLength="1" style="--i:12" d="M58 50 H100"/></svg><span class="merge__name" style="top:8%">apt</span><span class="merge__name" style="top:22%">pacman</span><span class="merge__name" style="top:36%">dnf</span><span class="merge__name" style="top:50%">emerge</span><span class="merge__name" style="top:64%">brew</span><span class="merge__name" style="top:78%">winget</span><span class="merge__name" style="top:92%">flatpak</span><span class="merge__node">hibrid</span></div>
@@ -146,25 +146,25 @@
     </section>
     <section class="section">
       <div class="container">
-        <h2 class="reveal">Five words to remember.</h2>
+        <h2 class="reveal">You only need five commands.</h2>
         <ul class="typed">
           <li class="reveal"><code>hibrid <b>install</b> firefox</code><span>Install a package</span></li>
-          <li class="reveal"><code>hibrid <b>remove</b> vim</code><span>Remove one</span></li>
-          <li class="reveal"><code>hibrid <b>update</b></code><span>Update everything, or name a single package</span></li>
-          <li class="reveal"><code>hibrid <b>list</b></code><span>See what is installed</span></li>
-          <li class="reveal"><code>hibrid <b>search</b> git</code><span>Find something new</span></li>
+          <li class="reveal"><code>hibrid <b>remove</b> vim</code><span>Remove a package</span></li>
+          <li class="reveal"><code>hibrid <b>update</b></code><span>Update everything, or just one package</span></li>
+          <li class="reveal"><code>hibrid <b>list</b></code><span>See what you have installed</span></li>
+          <li class="reveal"><code>hibrid <b>search</b> git</code><span>Search for a package</span></li>
         </ul>
       </div>
     </section>
     <section class="section">
       <div class="container split">
-        <div class="reveal"><h2>Look before you leap.</h2><p class="lede">Preview a change without making it, skip the questions in a script, or send an install to Flatpak.</p></div>
-        <div class="reveal"><div class="table" tabindex="0"><table><tbody><tr><th scope="row"><code>-d</code></th><td>Dry run, changes nothing</td></tr><tr><th scope="row"><code>-y</code></th><td>Skip the confirmation</td></tr><tr><th scope="row"><code>-q</code></th><td>Quiet output</td></tr><tr><th scope="row"><code>-f</code></th><td>Use Flatpak, on Linux</td></tr></tbody></table></div></div>
+        <div class="reveal"><h2>A few handy options.</h2><p class="lede">You can preview a change before you make it, skip the questions in a script, or install from Flatpak instead.</p></div>
+        <div class="reveal"><div class="table" tabindex="0"><table><tbody><tr><th scope="row"><code>-d</code></th><td>Show what would happen without changing anything</td></tr><tr><th scope="row"><code>-y</code></th><td>Don't ask for confirmation</td></tr><tr><th scope="row"><code>-q</code></th><td>Print less</td></tr><tr><th scope="row"><code>-f</code></th><td>Use Flatpak, on Linux</td></tr></tbody></table></div></div>
       </div>
     </section>
     <section class="section" id="install">
       <div class="container split">
-        <div class="reveal"><h2>Build it.</h2><p class="lede">There is no release yet, so build from source with Rust 1.56 or newer. On Windows, run <code>scripts\install.bat</code> as Administrator instead.</p></div>
+        <div class="reveal"><h2>Build it.</h2><p class="lede">There's no release yet, so you'll need Rust 1.56 or newer to build it. On Windows, run <code>scripts\install.bat</code> as Administrator instead.</p></div>
         <div class="reveal"><div class="code"><pre tabindex="0"><code>git clone https://github.com/vxperson/hibrid
 cd hibrid
 sudo ./scripts/install.sh</code></pre><button type="button" class="code__copy" data-copy>Copy</button></div></div>

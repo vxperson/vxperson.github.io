@@ -85,7 +85,7 @@
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     h = height;
-    // Phone toolbars change the height while scrolling: keep the drawing unless it no longer fits
+    // Keep the drawing on height changes unless it no longer fits
     if (width !== w || height > period) { w = width; period = Math.round(height * 1.4); build(); drawTraces(); }
     glowCanvas.width = 128;
     glowCanvas.height = Math.max(1, Math.round(128 * height / width));
@@ -98,7 +98,7 @@
 
   const draw = (dt) => {
     ctx.clearRect(0, 0, w, h);
-    const shift = -((window.scrollY * 0.22) % period);
+    const shift = -((Math.max(0, window.scrollY) * 0.22) % period);
     clock += dt;
     drawGlow();
     traceCanvas.style.transform = `translateY(${shift}px)`;
@@ -156,7 +156,8 @@
   readColors();
   resize();
   new MutationObserver(() => { readColors(); drawTraces(); run(); }).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-scheme'] });
-  new ResizeObserver(() => { resize(); run(); }).observe(canvas);
+  // Resizing wipes a canvas, so redraw before the browser paints or it flickers
+  new ResizeObserver(() => { resize(); draw(0); run(); }).observe(canvas);
   document.addEventListener('visibilitychange', run);
   still.addEventListener('change', run);
   window.addEventListener('pointermove', (e) => {

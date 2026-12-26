@@ -87,4 +87,4 @@ git push
 
 GitHub Pages redeploys automatically on every push to `main`.
 
-When you change a CSS or JS file, raise the `?v=6` on those URLs in every page. GitHub Pages caches files for about 10 minutes, so without a new number a returning visitor can get new HTML with old styles.
+When you change a CSS or JS file, raise the `?v=7` on those URLs in every page. GitHub Pages caches files for about 10 minutes, so without a new number a returning visitor can get new HTML with old styles.
