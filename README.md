@@ -1,29 +1,30 @@
 # vxperson.com
 
-Personal homepage for **vxperson**: a static showcase of all five public projects (`flint`, `cyan1de`, `nexec`, `nexec-lgc` and `hibrid`).
+Home page for **vxperson** and a showcase page for each public project: `cyan1de`, `hibrid`, `nexec`, `nexec-lgc` and `flint`.
 
-Built with plain HTML, CSS and JavaScript. No frameworks, no build step, no trackers, no external requests. Fonts and images are self-hosted. Everything on the page is set in JetBrainsMono Nerd Font (regular, italic, medium, and bold), paired with real screenshots and layered contour-line backgrounds that work in both dark and light themes.
+Plain HTML, CSS and JavaScript. No framework, no build step, no trackers and no external requests. Page and section titles and project names use Google Sans, and everything else uses JetBrainsMono Nerd Font, both self-hosted.
 
-The header has a color scheme picker with five palettes (Ember, Moss, Harbor, Plum, Graphite). Each palette has dark and light values, and both the palette and the dark/light choice are saved in `localStorage` (`vx-scheme` and `vx-theme`). Project labels also use Nerd Font glyphs for the monitor, USB, chip, floppy, and package icons.
+## How it works
 
-## What's inside
+- **The stack** (`assets/js/scene.js`): five glass slabs, one per layer of a computer, drawn by a single WebGL shader. Layer numbers run from 0 (`flint`) at the bottom to 4 (`cyan1de`) at the top. It lowers its own resolution when frames run slow and stops when off screen. Without WebGL, CSS slabs are shown instead.
+- **The background** (`assets/js/backdrop.js`): circuit traces with light running through them, over slowly drifting color.
+- **Scroll scenes**: an element with `data-scene="<number of steps>"` gets its scroll progress as `--p` (0 to 1) and its current step as `data-beat`. The drawings are HTML, SVG and CSS that react to those. The CSS default is `--p: 1`, so with reduced motion or no JavaScript every scene shows its finished picture.
+- **Colors**: five schemes (Harbor, Ember, Moss, Plum, Graphite), each in dark and light. A scheme is one base color (`--bg`) and three lights (`--c1` to `--c3`), which the shader also reads. Choices are saved in `localStorage` as `vx-scheme` and `vx-theme`.
 
 ```
-index.html                  Homepage (boot menu, project list, about)
-<app>/index.html            One page each: cyan1de, flint, nexec, nexec-lgc, hibrid
-404.html                    GitHub Pages 404 page
-CNAME                       vxperson.com
-.nojekyll                   Serve files as-is (skip Jekyll)
-robots.txt / sitemap.xml    Search engine basics
-site.webmanifest            PWA / browser metadata
-assets/css/styles.css       All styles, dark + light themes, background art layers
-assets/js/main.js           Theme toggle, color scheme picker, mobile nav, screenshot gallery, lightbox, reveal
-assets/img/                 WebP screenshots, contour SVGs, flint icon, favicons, og-image.png
-assets/fonts/               JetBrainsMono Nerd Font (regular, italic, medium, bold), WOFF2
-assets/licenses/            Font licences
+index.html              Home page
+<project>/index.html    One page per project
+404.html                GitHub Pages 404 page
+assets/css/styles.css   All styles
+assets/js/scene.js      The stack
+assets/js/backdrop.js   The background
+assets/js/main.js       Pickers, menu, scroll scenes, gallery, copy buttons
+assets/fonts/           Google Sans, JetBrainsMono Nerd Font (WOFF2)
+assets/licenses/        Font licenses
+assets/img/             Icons, social image, cyan1de screenshots
 ```
 
-Copy lives directly in each page; the header and footer are repeated in all six, so change them together. Version numbers and the `flint` download links (`v2.2.2`) are hardcoded.
+The header and footer are repeated in all seven pages, so change them together. Version numbers and the `flint` download links (`v2.2.2`) are written into the pages.
 
 A repo with its own GitHub Pages site takes over `vxperson.com/<repo>/`, so keep Pages off for the five project repos. The old `cyan1de` demo site is saved under its `demo-site-backup` tag.
 
@@ -86,4 +87,4 @@ git push
 
 GitHub Pages redeploys automatically on every push to `main`.
 
-When you change `assets/css/styles.css` or `assets/js/main.js`, bump the `?v=5` version number on those URLs in every page. GitHub Pages caches assets for about 10 minutes, so without a new version number a returning browser can pair the new HTML with the old CSS, which makes new components look unstyled. Bump it to `?v=6`, `?v=7`, and so on after each asset change.
+When you change a CSS or JS file, raise the `?v=6` on those URLs in every page. GitHub Pages caches files for about 10 minutes, so without a new number a returning visitor can get new HTML with old styles.

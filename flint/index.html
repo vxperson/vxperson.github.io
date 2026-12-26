@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="dark" data-scheme="harbor">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>flint | a small USB imaging tool</title>
-  <meta name="description" content="Flash a Windows or Linux ISO, or build a multi-boot drive you can drop new ISOs onto.">
+  <meta name="description" content="flint writes Windows and Linux images to USB, or builds a multi-boot drive you can keep adding to.">
   <meta name="author" content="vxperson">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#12110f">
-  <link rel="canonical" href="https://vxperson.com/flint">
+  <meta name="theme-color" content="#06121f">
+  <link rel="canonical" href="https://vxperson.com/flint/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="vxperson">
-  <meta property="og:url" content="https://vxperson.com/flint">
+  <meta property="og:url" content="https://vxperson.com/flint/">
   <meta property="og:title" content="flint | a small USB imaging tool">
-  <meta property="og:description" content="Flash a Windows or Linux ISO, or build a multi-boot drive you can drop new ISOs onto.">
-  <meta property="og:image" content="https://vxperson.com/assets/img/og-image.png">
+  <meta property="og:description" content="flint writes Windows and Linux images to USB, or builds a multi-boot drive you can keep adding to.">
+  <meta property="og:image" content="https://vxperson.com/assets/img/og-image.png?v=6">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -23,31 +24,28 @@
   <!-- Set theme before first paint -->
   <script>
     (function () {
-      var root = document.documentElement;
+      var root = document.documentElement, theme = 'dark', scheme = 'harbor';
       root.classList.remove('no-js');
-      root.classList.add('js');
-      var theme = 'dark';
-      var scheme = 'ember';
-      var schemes = ['ember', 'moss', 'harbor', 'plum', 'graphite'];
       try {
-        var stored = localStorage.getItem('vx-theme');
-        if (stored === 'light' || stored === 'dark') {
-          theme = stored;
-        } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-          theme = 'light';
-        }
-        var storedScheme = localStorage.getItem('vx-scheme');
-        if (schemes.indexOf(storedScheme) !== -1) scheme = storedScheme;
+        if (matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion');
+        var t = localStorage.getItem('vx-theme'), s = localStorage.getItem('vx-scheme');
+        if (t === 'light' || t === 'dark') theme = t;
+        if (['ember', 'moss', 'harbor', 'plum', 'graphite'].indexOf(s) !== -1) scheme = s;
       } catch (e) {}
       root.dataset.theme = theme;
       root.dataset.scheme = scheme;
     })();
   </script>
+  <link rel="preload" href="/assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jetbrains-mono-nerd-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=5">
-  <script src="/assets/js/main.js?v=5" defer></script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=6">
+  <script src="/assets/js/scene.js?v=6" defer></script>
+  <script src="/assets/js/backdrop.js?v=6" defer></script>
+  <script src="/assets/js/main.js?v=6" defer></script>
 </head>
 <body>
+  <div class="backdrop" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
@@ -79,34 +77,31 @@
             <svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg>
           </button>
           <div class="scheme-pop" id="scheme-pop" role="group" aria-label="Color scheme">
-            <div class="scheme-pop__head">
-              <p class="scheme-pop__title">Color scheme</p>
-              <p class="scheme-pop__hint">Saved on this device</p>
-            </div>
+            <p class="scheme-pop__title">Color scheme</p>
             <div class="scheme-options">
-              <button class="scheme-option" type="button" data-scheme-option="ember" aria-pressed="true">
-                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="scheme-option__text"><strong>Ember</strong><small>Terracotta and ochre</small></span>
+              <button class="scheme-option" type="button" data-scheme-option="harbor" aria-pressed="true">
+                <span class="scheme-swatch" aria-hidden="true"></span>
+                <span class="scheme-option__text"><strong>Harbor</strong><small>Sea blue and aqua</small></span>
+                <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <button class="scheme-option" type="button" data-scheme-option="ember" aria-pressed="false">
+                <span class="scheme-swatch" aria-hidden="true"></span>
+                <span class="scheme-option__text"><strong>Ember</strong><small>Coral and amber</small></span>
                 <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
               </button>
               <button class="scheme-option" type="button" data-scheme-option="moss" aria-pressed="false">
-                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="scheme-option__text"><strong>Moss</strong><small>Sage and wheat</small></span>
-                <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
-              </button>
-              <button class="scheme-option" type="button" data-scheme-option="harbor" aria-pressed="false">
-                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="scheme-option__text"><strong>Harbor</strong><small>Muted teal and sand</small></span>
+                <span class="scheme-swatch" aria-hidden="true"></span>
+                <span class="scheme-option__text"><strong>Moss</strong><small>Mint and lime</small></span>
                 <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
               </button>
               <button class="scheme-option" type="button" data-scheme-option="plum" aria-pressed="false">
-                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="scheme-option__text"><strong>Plum</strong><small>Dusty rose and amber</small></span>
+                <span class="scheme-swatch" aria-hidden="true"></span>
+                <span class="scheme-option__text"><strong>Plum</strong><small>Violet and rose</small></span>
                 <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
               </button>
               <button class="scheme-option" type="button" data-scheme-option="graphite" aria-pressed="false">
-                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="scheme-option__text"><strong>Graphite</strong><small>Quiet and nearly monochrome</small></span>
+                <span class="scheme-swatch" aria-hidden="true"></span>
+                <span class="scheme-option__text"><strong>Graphite</strong><small>Silver and steel</small></span>
                 <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
               </button>
             </div>
@@ -125,44 +120,75 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero hero--app">
-      <div class="art art--strata" aria-hidden="true"></div>
-      <div class="container hero__inner">
-        <div class="hero__copy">
-          <p class="hero__kind"><span class="glyph" aria-hidden="true">&#xF129E;</span> USB imaging tool</p>
-          <h1 class="hero__title hero__title--app" style="view-transition-name:app-flint">flint</h1>
-          <p class="lead">A USB imaging tool with a small, flat GUI. Flash Windows and Linux ISOs, or make a Ventoy-style multi-boot drive.</p>
-          <div class="actions"><a class="btn btn--solid" href="https://github.com/vxperson/flint/releases/download/v2.2.2/flint-v2.2.2_linux">Linux <small>15.3 MB</small> <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></a><a class="btn" href="https://github.com/vxperson/flint/releases/download/v2.2.2/flint-v2.2.2_win.exe">Windows <small>9.8 MB</small> <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></a><a class="btn" href="https://github.com/vxperson/flint" target="_blank" rel="noopener noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></div>
-          <p class="note">Version 2.2.2. Flashing erases the target drive.</p>
+    <div class="stage">
+      <div class="stack" aria-hidden="true" data-layer="0"><canvas data-stack data-layer="0"></canvas><div class="slabs"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div></div>
+      <section class="hero hero--product">
+        <div class="container">
+          <h1 style="view-transition-name:app-flint">flint</h1>
+          <p class="hero__line">Turn an ISO into a drive that boots.</p>
+          <p class="lede">flint writes Windows and Linux images to USB, or builds a multi-boot drive you can keep adding to.</p>
+          <div><div class="actions"><a class="btn btn--solid" href="https://github.com/vxperson/flint/releases/download/v2.2.2/flint-v2.2.2_linux">Linux <small>15.3 MB</small> <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></a><a class="btn" href="https://github.com/vxperson/flint/releases/download/v2.2.2/flint-v2.2.2_win.exe">Windows <small>9.8 MB</small> <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></a><a class="btn" href="https://github.com/vxperson/flint" target="_blank" rel="noopener noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></div><p class="note">Version 2.2.2. Flashing erases the target drive.</p></div>
         </div>
-        <div class="panel" data-modes><div class="panel__tabs" role="group" aria-label="flint modes"><button type="button" aria-pressed="true" data-text="Flash a Windows installer ISO with your choice of MBR or GPT and file system, plus optional GRUB for legacy BIOS boot.">Windows USB</button><button type="button" aria-pressed="false" data-text="Write a distribution ISO straight to the drive, then verify it with SHA256. Also takes .xz, .lzma and .zip images.">Linux USB</button><button type="button" aria-pressed="false" data-text="Set the drive up once, then drag ISO files onto it whenever you like. The boot menu rebuilds itself.">Multi-Boot</button></div><p class="panel__text" data-mode-text aria-live="polite">Flash a Windows installer ISO with your choice of MBR or GPT and file system, plus optional GRUB for legacy BIOS boot.</p><div class="flash" aria-hidden="true"><i></i></div><p class="note">Pick a mode, choose the ISO and drive, type the device name to confirm.</p></div>
-      </div>
+      </section>
+    </div>
+    <section class="scene" data-scene="3" data-beat="2" style="--len:4">
+      <div class="scene__pin"><div class="container scene__grid">
+        <div class="scene__text">
+          <h2>From file to drive.</h2>
+          <ol class="beats">
+            <li>Pick your ISO and the drive you want to use.</li>
+            <li>Type the device name to confirm, so the wrong disk stays safe.</li>
+            <li class=is-on>flint writes the image, and Linux images can be verified afterwards.</li>
+          </ol>
+        </div>
+        <div class="art" aria-hidden="true"><div class="iso"></div><div class="drive"></div><i class="bit" style="--x:8.0;--y:31.0;--u:58.6;--v:79.2;--d:0.046;--k:4;--lift:40"></i><i class="bit" style="--x:13.0;--y:31.0;--u:63.8;--v:79.2;--d:0.066;--k:4;--lift:35"></i><i class="bit" style="--x:18.0;--y:31.0;--u:69.0;--v:79.2;--d:0.076;--k:4;--lift:54"></i><i class="bit" style="--x:23.0;--y:31.0;--u:74.2;--v:79.2;--d:0.079;--k:4;--lift:63"></i><i class="bit" style="--x:28.0;--y:31.0;--u:79.4;--v:79.2;--d:0.091;--k:4;--lift:58"></i><i class="bit" style="--x:33.0;--y:31.0;--u:84.6;--v:79.2;--d:0.104;--k:4;--lift:36"></i><i class="bit" style="--x:8.0;--y:36.0;--u:58.6;--v:73.6;--d:0.123;--k:4;--lift:84"></i><i class="bit" style="--x:13.0;--y:36.0;--u:63.8;--v:73.6;--d:0.130;--k:4;--lift:45"></i><i class="bit" style="--x:18.0;--y:36.0;--u:69.0;--v:73.6;--d:0.153;--k:4;--lift:92"></i><i class="bit" style="--x:23.0;--y:36.0;--u:74.2;--v:73.6;--d:0.164;--k:4;--lift:56"></i><i class="bit" style="--x:28.0;--y:36.0;--u:79.4;--v:73.6;--d:0.185;--k:4;--lift:33"></i><i class="bit" style="--x:33.0;--y:36.0;--u:84.6;--v:73.6;--d:0.195;--k:4;--lift:49"></i><i class="bit" style="--x:8.0;--y:41.0;--u:58.6;--v:68.0;--d:0.193;--k:4;--lift:38"></i><i class="bit" style="--x:13.0;--y:41.0;--u:63.8;--v:68.0;--d:0.209;--k:4;--lift:83"></i><i class="bit" style="--x:18.0;--y:41.0;--u:69.0;--v:68.0;--d:0.219;--k:4;--lift:68"></i><i class="bit" style="--x:23.0;--y:41.0;--u:74.2;--v:68.0;--d:0.240;--k:4;--lift:54"></i><i class="bit" style="--x:28.0;--y:41.0;--u:79.4;--v:68.0;--d:0.251;--k:4;--lift:34"></i><i class="bit" style="--x:33.0;--y:41.0;--u:84.6;--v:68.0;--d:0.254;--k:4;--lift:43"></i><i class="bit" style="--x:8.0;--y:46.0;--u:58.6;--v:62.4;--d:0.279;--k:4;--lift:58"></i><i class="bit" style="--x:13.0;--y:46.0;--u:63.8;--v:62.4;--d:0.284;--k:4;--lift:68"></i><i class="bit" style="--x:18.0;--y:46.0;--u:69.0;--v:62.4;--d:0.299;--k:4;--lift:49"></i><i class="bit" style="--x:23.0;--y:46.0;--u:74.2;--v:62.4;--d:0.318;--k:4;--lift:75"></i><i class="bit" style="--x:28.0;--y:46.0;--u:79.4;--v:62.4;--d:0.320;--k:4;--lift:67"></i><i class="bit" style="--x:33.0;--y:46.0;--u:84.6;--v:62.4;--d:0.338;--k:4;--lift:87"></i><i class="bit" style="--x:8.0;--y:51.0;--u:58.6;--v:56.8;--d:0.355;--k:4;--lift:49"></i><i class="bit" style="--x:13.0;--y:51.0;--u:63.8;--v:56.8;--d:0.372;--k:4;--lift:38"></i><i class="bit" style="--x:18.0;--y:51.0;--u:69.0;--v:56.8;--d:0.373;--k:4;--lift:79"></i><i class="bit" style="--x:23.0;--y:51.0;--u:74.2;--v:56.8;--d:0.381;--k:4;--lift:62"></i><i class="bit" style="--x:28.0;--y:51.0;--u:79.4;--v:56.8;--d:0.391;--k:4;--lift:73"></i><i class="bit" style="--x:33.0;--y:51.0;--u:84.6;--v:56.8;--d:0.418;--k:4;--lift:67"></i><i class="bit" style="--x:8.0;--y:56.0;--u:58.6;--v:51.2;--d:0.433;--k:4;--lift:50"></i><i class="bit" style="--x:13.0;--y:56.0;--u:63.8;--v:51.2;--d:0.441;--k:4;--lift:69"></i><i class="bit" style="--x:18.0;--y:56.0;--u:69.0;--v:51.2;--d:0.452;--k:4;--lift:60"></i><i class="bit" style="--x:23.0;--y:56.0;--u:74.2;--v:51.2;--d:0.469;--k:4;--lift:91"></i><i class="bit" style="--x:28.0;--y:56.0;--u:79.4;--v:51.2;--d:0.474;--k:4;--lift:73"></i><i class="bit" style="--x:33.0;--y:56.0;--u:84.6;--v:51.2;--d:0.479;--k:4;--lift:76"></i><i class="bit" style="--x:8.0;--y:61.0;--u:58.6;--v:45.6;--d:0.503;--k:4;--lift:95"></i><i class="bit" style="--x:13.0;--y:61.0;--u:63.8;--v:45.6;--d:0.519;--k:4;--lift:48"></i><i class="bit" style="--x:18.0;--y:61.0;--u:69.0;--v:45.6;--d:0.523;--k:4;--lift:73"></i><i class="bit" style="--x:23.0;--y:61.0;--u:74.2;--v:45.6;--d:0.528;--k:4;--lift:60"></i><i class="bit" style="--x:28.0;--y:61.0;--u:79.4;--v:45.6;--d:0.543;--k:4;--lift:38"></i><i class="bit" style="--x:33.0;--y:61.0;--u:84.6;--v:45.6;--d:0.554;--k:4;--lift:80"></i><i class="bit" style="--x:8.0;--y:66.0;--u:58.6;--v:40.0;--d:0.568;--k:4;--lift:46"></i><i class="bit" style="--x:13.0;--y:66.0;--u:63.8;--v:40.0;--d:0.585;--k:4;--lift:87"></i><i class="bit" style="--x:18.0;--y:66.0;--u:69.0;--v:40.0;--d:0.592;--k:4;--lift:59"></i><i class="bit" style="--x:23.0;--y:66.0;--u:74.2;--v:40.0;--d:0.613;--k:4;--lift:87"></i><i class="bit" style="--x:28.0;--y:66.0;--u:79.4;--v:40.0;--d:0.631;--k:4;--lift:86"></i><i class="bit" style="--x:33.0;--y:66.0;--u:84.6;--v:40.0;--d:0.633;--k:4;--lift:57"></i><span class="art__label" style="left:4%;top:77%">linux.iso</span></div>
+      </div></div>
     </section>
     <section class="section">
       <div class="container">
-        <h2 class="reveal">What works where</h2>
-<div class="table reveal" tabindex="0"><table><thead><tr><th scope="col">Feature</th><th scope="col">Linux</th><th scope="col">Windows</th><th scope="col">macOS</th></tr></thead><tbody><tr><th scope="row">Windows ISO flash</th><td>Yes</td><td>Yes</td><td>No</td></tr><tr><th scope="row">Linux ISO flash</th><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Legacy GRUB option</th><td>Yes</td><td>No</td><td>No</td></tr><tr><th scope="row">Multi-Boot USB</th><td>Yes</td><td>No</td><td>No</td></tr></tbody></table></div><p class="note reveal">Multi-Boot needs <code>dosfstools</code>. Install <code>grub</code> to get the boot menu.</p>
+        <h2 class="reveal">Three modes. That's the whole app.</h2>
+        <div class="modes">
+          <div class="mode reveal"><h3>Windows USB</h3><p>Write a Windows installer with your choice of partition scheme and file system. On Linux you can also add GRUB for legacy BIOS boot.</p></div>
+          <div class="mode reveal"><h3>Linux USB</h3><p>Write a distribution image straight to the drive and check it with SHA256 afterwards. Compressed .xz, .lzma and .zip images work too.</p></div>
+          <div class="mode reveal"><h3>Multi-Boot</h3><p>Prepare a drive once, then keep as many ISOs on it as you have room for.</p></div>
+        </div>
       </div>
     </section>
-    <section class="section section--soft">
-      <div class="container">
-        <h2 class="reveal">Build from source</h2>
-<div class="code reveal"><pre tabindex="0"><code>git clone https://github.com/vxperson/flint
+    <section class="scene scene--flip" data-scene="3" data-beat="2" style="--len:4">
+      <div class="scene__pin"><div class="container scene__grid">
+        <div class="scene__text">
+          <h2>Just drop them in.</h2>
+          <ol class="beats">
+            <li>Set up the drive once.</li>
+            <li>Drag ISOs onto it from flint or any file manager.</li>
+            <li class=is-on>Update the boot menu and each ISO gets its own entry.</li>
+          </ol>
+        </div>
+        <div class="art" aria-hidden="true"><div class="drive drive--big"></div><div class="drop" style="--v:38.0;--d:0.02;--r:-14deg">ubuntu.iso</div><div class="drop" style="--v:49.5;--d:0.19;--r:11deg">fedora.iso</div><div class="drop" style="--v:61.0;--d:0.36;--r:-9deg">debian.iso</div><div class="drop" style="--v:72.5;--d:0.53;--r:16deg">arch.iso</div></div>
+      </div></div>
+    </section>
+    <section class="section">
+      <div class="container split">
+        <div class="reveal"><h2>What runs where.</h2><p class="lede">Multi-Boot needs <code>dosfstools</code>. Install <code>grub</code> as well to get the boot menu.</p></div>
+        <div class="reveal"><div class="table" tabindex="0"><table><thead><tr><th scope=col></th><th scope=col>Linux</th><th scope=col>Windows</th><th scope=col>macOS</th></tr></thead><tbody><tr><th scope="row">Windows ISO</th><td class=yes>Yes</td><td class=yes>Yes</td><td>No</td></tr><tr><th scope="row">Linux ISO</th><td class=yes>Yes</td><td class=yes>Yes</td><td class=yes>Yes</td></tr><tr><th scope="row">GRUB for legacy BIOS</th><td class=yes>Yes</td><td>No</td><td>No</td></tr><tr><th scope="row">Multi-Boot</th><td class=yes>Yes</td><td>No</td><td>No</td></tr></tbody></table></div></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container split">
+        <div class="reveal"><h2>Build it yourself.</h2><p class="lede">You need Rust and Cargo.</p></div>
+        <div class="reveal"><div class="code"><pre tabindex="0"><code>git clone https://github.com/vxperson/flint
 cd flint
-cargo build --release</code></pre><button type="button" class="code__copy" data-copy>Copy</button></div>
+cargo build --release</code></pre><button type="button" class="code__copy" data-copy>Copy</button></div></div>
       </div>
     </section>
-    <nav class="container pager" aria-label="Other projects">
-      <a href="/cyan1de/"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> cyan1de</a>
-      <a href="/nexec/">nexec <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-    </nav>
+    <div class="container"><a class="next" href="/cyan1de/"><span>Next: the desktop</span><strong>cyan1de <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></strong></a></div>
   </main>
   <footer class="site-footer">
-    <div class="container site-footer__inner">
+    <div class="container">
       <p>© <span data-year>2026</span> vxperson</p>
       <p>No trackers, no cookies.</p>
       <a href="https://github.com/vxperson/vxperson.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
-      <a href="#top">Back to top ↑</a>
+      <a href="#top">Back to top</a>
     </div>
   </footer>
 </body>

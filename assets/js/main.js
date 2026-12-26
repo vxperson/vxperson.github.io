@@ -27,7 +27,7 @@
   const schemeStatus = document.querySelector('[data-scheme-status]');
 
   const currentTheme = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
-  const currentScheme = () => (SCHEMES.includes(root.dataset.scheme) ? root.dataset.scheme : 'ember');
+  const currentScheme = () => (SCHEMES.includes(root.dataset.scheme) ? root.dataset.scheme : 'harbor');
 
   const syncThemeUI = () => {
     const theme = currentTheme();
@@ -39,7 +39,7 @@
     }
     if (themeMeta) {
       const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
-      themeMeta.setAttribute('content', bg || (theme === 'dark' ? '#12110f' : '#f4efe5'));
+      themeMeta.setAttribute('content', bg || (theme === 'dark' ? '#06121f' : '#eaf3fb'));
     }
   };
 
@@ -179,24 +179,135 @@
      Reveal on scroll
      ------------------------------------------------------------------------ */
 
-  const revealEls = Array.from(document.querySelectorAll('.reveal'));
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = root.classList.contains('motion');
+  const revealEls = document.querySelectorAll('.reveal');
 
-  if ('IntersectionObserver' in window && !prefersReducedMotion) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
-    );
+  if (motion) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
     revealEls.forEach((el) => revealObserver.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
+
+  /* ------------------------------------------------------------------------
+     Scroll scenes: write progress (0 to 1) to --p and the current beat to
+     data-beat. The CSS default is the finished state, so without this
+     script every scene is still complete.
+     ------------------------------------------------------------------------ */
+
+  if (motion) {
+    const scenes = Array.from(document.querySelectorAll('[data-scene], [data-drift]')).map((el) => ({
+      el,
+      beats: Number(el.dataset.scene) || 0,
+      items: el.querySelectorAll('.beats > li'),
+      value: null,
+    }));
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      let moving = false;
+      scenes.forEach((scene) => {
+        const box = scene.el.getBoundingClientRect();
+        const near = box.bottom > -vh && box.top < vh * 2;
+        if (!near && scene.value !== null) return;
+        const raw = scene.beats ? -box.top / Math.max(1, box.height - vh) : (vh - box.top) / (vh + box.height);
+        const target = Math.min(1, Math.max(0, raw));
+        const gap = scene.value === null ? 0 : target - scene.value;
+        scene.value = Math.abs(gap) < 0.0008 ? target : target - gap * 0.82; // ease, so wheel steps feel smooth
+        if (scene.value !== target) moving = true;
+        scene.el.style.setProperty('--p', scene.value.toFixed(4));
+        if (!scene.beats) return;
+        const beat = Math.min(scene.beats - 1, Math.floor(scene.value * scene.beats));
+        if (scene.el.dataset.beat !== String(beat)) {
+          scene.el.dataset.beat = beat;
+          scene.items.forEach((item, i) => item.classList.toggle('is-on', i === beat));
+        }
+      });
+      if (moving) request();
+    };
+    const request = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    update();
+    scenes.forEach((scene) => scene.items.forEach((item, i) => item.classList.toggle('is-on', String(i) === scene.el.dataset.beat)));
+  }
+
+  /* ------------------------------------------------------------------------
+     Hub: project links and panels steer the stack (see scene.js)
+     ------------------------------------------------------------------------ */
+
+  const focusLayer = (layer) => {
+    root.dataset.layer = layer;
+    window.vxStack?.focus(layer);
+  };
+
+  // Back to the panel in view, or to the whole stack at the top of the page
+  const focusCurrent = () => focusLayer(Number(document.querySelector('.layer.is-current')?.dataset.layer ?? -1));
+
+  document.querySelectorAll('.index a[data-layer]').forEach((link) => {
+    const layer = Number(link.dataset.layer);
+    link.addEventListener('pointerenter', () => focusLayer(layer));
+    link.addEventListener('focus', () => focusLayer(layer));
+    link.addEventListener('pointerleave', focusCurrent);
+    link.addEventListener('blur', focusCurrent);
+  });
+
+  const panels = document.querySelectorAll('.layer[data-layer]');
+  if (panels.length) {
+    const panelObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('is-current', entry.isIntersecting);
+      });
+      focusCurrent();
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    panels.forEach((panel) => panelObserver.observe(panel));
+  }
+
+  /* ------------------------------------------------------------------------
+     Cursor light and magnetic buttons
+     ------------------------------------------------------------------------ */
+
+  if (motion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    window.addEventListener('pointermove', (event) => {
+      root.style.setProperty('--mx', `${event.clientX}px`);
+      root.style.setProperty('--my', `${event.clientY}px`);
+    }, { passive: true });
+    document.querySelectorAll('.btn').forEach((button) => {
+      button.addEventListener('pointermove', (event) => {
+        const box = button.getBoundingClientRect();
+        button.style.translate = `${(event.clientX - box.left - box.width / 2) * 0.18}px ${(event.clientY - box.top - box.height / 2) * 0.28}px`;
+      });
+      button.addEventListener('pointerleave', () => { button.style.translate = ''; });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Copy buttons
+     ------------------------------------------------------------------------ */
+
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.parentElement.querySelector('code').textContent);
+        button.textContent = 'Copied';
+      } catch (err) {
+        button.textContent = 'Select and copy';
+      }
+      setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+    });
+  });
 
   /* ------------------------------------------------------------------------
      cyan1de screenshot gallery and lightbox
@@ -285,66 +396,6 @@
     });
 
     lightbox?.addEventListener('close', () => expandBtn?.focus());
-  }
-
-  /* ------------------------------------------------------------------------
-     Boot menu, copy buttons, project demos
-     ------------------------------------------------------------------------ */
-
-  const boot = document.querySelector('[data-boot]');
-  if (boot) {
-    const links = Array.from(boot.querySelectorAll('a'));
-    const summary = boot.querySelector('[data-boot-summary]');
-    let selected = 0;
-    const select = (i) => {
-      selected = (i + links.length) % links.length;
-      links.forEach((link, n) => link.classList.toggle('is-selected', n === selected));
-      summary.textContent = links[selected].dataset.summary;
-    };
-    links.forEach((link, i) => {
-      link.addEventListener('mouseenter', () => select(i));
-      link.addEventListener('focus', () => select(i));
-    });
-    select(0);
-    document.addEventListener('keydown', (event) => {
-      const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
-      // Only take the arrows while the menu has focus, or at the top with nothing focused,
-      // so they still scroll the page everywhere else.
-      const idle = document.activeElement === document.body && window.scrollY < 40;
-      if (!step || !(idle || boot.contains(document.activeElement))) return;
-      event.preventDefault();
-      links[(selected + step + links.length) % links.length].focus();
-    });
-  }
-
-  document.querySelectorAll('[data-copy]').forEach((button) => {
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(button.parentElement.querySelector('code').textContent);
-        button.textContent = 'Copied';
-      } catch (err) {
-        button.textContent = 'Select and copy';
-      }
-      setTimeout(() => { button.textContent = 'Copy'; }, 1800);
-    });
-  });
-
-  const modes = document.querySelector('[data-modes]');
-  modes?.querySelectorAll('button').forEach((button) => {
-    button.addEventListener('click', () => {
-      modes.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-      modes.querySelector('[data-mode-text]').textContent = button.dataset.text;
-    });
-  });
-
-  const managers = document.querySelectorAll('[data-translate] li');
-  if (managers.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let current = 0;
-    setInterval(() => {
-      managers[current].classList.remove('is-selected');
-      current = (current + 1) % managers.length;
-      managers[current].classList.add('is-selected');
-    }, 1400);
   }
 
   /* ------------------------------------------------------------------------

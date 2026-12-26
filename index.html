@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="dark" data-scheme="harbor">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>vxperson | low-level tools, mostly in Rust</title>
-  <meta name="description" content="vxperson makes small, open-source, low-level tools in Rust: the flint USB imager, nexec boot managers, the hibrid package wrapper, and the cyan1de Linux desktop.">
+  <meta name="description" content="vxperson builds open-source, low-level tools: the cyan1de Linux desktop, the hibrid package wrapper, the nexec boot managers and the flint USB imager.">
   <meta name="author" content="vxperson">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#12110f">
+  <meta name="theme-color" content="#06121f">
   <link rel="canonical" href="https://vxperson.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="vxperson">
   <meta property="og:url" content="https://vxperson.com/">
   <meta property="og:title" content="vxperson | low-level tools, mostly in Rust">
-  <meta property="og:description" content="vxperson makes small, open-source, low-level tools in Rust: the flint USB imager, nexec boot managers, the hibrid package wrapper, and the cyan1de Linux desktop.">
-  <meta property="og:image" content="https://vxperson.com/assets/img/og-image.png">
+  <meta property="og:description" content="vxperson builds open-source, low-level tools: the cyan1de Linux desktop, the hibrid package wrapper, the nexec boot managers and the flint USB imager.">
+  <meta property="og:image" content="https://vxperson.com/assets/img/og-image.png?v=6">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -23,29 +24,25 @@
   <!-- Set theme before first paint -->
   <script>
     (function () {
-      var root = document.documentElement;
+      var root = document.documentElement, theme = 'dark', scheme = 'harbor';
       root.classList.remove('no-js');
-      root.classList.add('js');
-      var theme = 'dark';
-      var scheme = 'ember';
-      var schemes = ['ember', 'moss', 'harbor', 'plum', 'graphite'];
       try {
-        var stored = localStorage.getItem('vx-theme');
-        if (stored === 'light' || stored === 'dark') {
-          theme = stored;
-        } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-          theme = 'light';
-        }
-        var storedScheme = localStorage.getItem('vx-scheme');
-        if (schemes.indexOf(storedScheme) !== -1) scheme = storedScheme;
+        if (matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion');
+        var t = localStorage.getItem('vx-theme'), s = localStorage.getItem('vx-scheme');
+        if (t === 'light' || t === 'dark') theme = t;
+        if (['ember', 'moss', 'harbor', 'plum', 'graphite'].indexOf(s) !== -1) scheme = s;
       } catch (e) {}
       root.dataset.theme = theme;
       root.dataset.scheme = scheme;
     })();
   </script>
+  <link rel="preload" href="/assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jetbrains-mono-nerd-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=5">
-  <script src="/assets/js/main.js?v=5" defer></script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=6">
+  <script src="/assets/js/scene.js?v=6" defer></script>
+  <script src="/assets/js/backdrop.js?v=6" defer></script>
+  <script src="/assets/js/main.js?v=6" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,6 +58,7 @@
   </script>
 </head>
 <body>
+  <div class="backdrop" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
@@ -92,34 +90,31 @@
             <svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg>
           </button>
           <div class="scheme-pop" id="scheme-pop" role="group" aria-label="Color scheme">
-            <div class="scheme-pop__head">
-              <p class="scheme-pop__title">Color scheme</p>
-              <p class="scheme-pop__hint">Saved on this device</p>
-            </div>
+            <p class="scheme-pop__title">Color scheme</p>
             <div class="scheme-options">
-              <button class="scheme-option" type="button" data-scheme-option="ember" aria-pressed="true">
-                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="scheme-option__text"><strong>Ember</strong><small>Terracotta and ochre</small></span>
+              <button class="scheme-option" type="button" data-scheme-option="harbor" aria-pressed="true">
+                <span class="scheme-swatch" aria-hidden="true"></span>
+                <span class="scheme-option__text"><strong>Harbor</strong><small>Sea blue and aqua</small></span>
+                <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <button class="scheme-option" type="button" data-scheme-option="ember" aria-pressed="false">
+                <span class="scheme-swatch" aria-hidden="true"></span>
+                <span class="scheme-option__text"><strong>Ember</strong><small>Coral and amber</small></span>
                 <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
               </button>
               <button class="scheme-option" type="button" data-scheme-option="moss" aria-pressed="false">
-                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="scheme-option__text"><strong>Moss</strong><small>Sage and wheat</small></span>
-                <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
-              </button>
-              <button class="scheme-option" type="button" data-scheme-option="harbor" aria-pressed="false">
-                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="scheme-option__text"><strong>Harbor</strong><small>Muted teal and sand</small></span>
+                <span class="scheme-swatch" aria-hidden="true"></span>
+                <span class="scheme-option__text"><strong>Moss</strong><small>Mint and lime</small></span>
                 <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
               </button>
               <button class="scheme-option" type="button" data-scheme-option="plum" aria-pressed="false">
-                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="scheme-option__text"><strong>Plum</strong><small>Dusty rose and amber</small></span>
+                <span class="scheme-swatch" aria-hidden="true"></span>
+                <span class="scheme-option__text"><strong>Plum</strong><small>Violet and rose</small></span>
                 <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
               </button>
               <button class="scheme-option" type="button" data-scheme-option="graphite" aria-pressed="false">
-                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="scheme-option__text"><strong>Graphite</strong><small>Quiet and nearly monochrome</small></span>
+                <span class="scheme-swatch" aria-hidden="true"></span>
+                <span class="scheme-option__text"><strong>Graphite</strong><small>Silver and steel</small></span>
                 <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
               </button>
             </div>
@@ -138,96 +133,92 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero">
-      <div class="art art--hero" aria-hidden="true"></div>
-      <div class="container hero__inner">
-        <div class="hero__copy">
-          <h1 class="hero__title"><span>I make low-level</span> <span>tools, mostly</span> <span>in Rust.</span></h1>
-          <p class="lead">I'm vxperson. I build boot managers, USB imaging tools, package wrappers and a Linux desktop. All of it is open source.</p>
-          <div class="actions">
-            <a class="btn btn--solid" href="#projects">See my projects <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
-            <a class="btn" href="https://github.com/vxperson" target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"></use></svg> GitHub</a>
+    <div class="stage">
+      <div class="stack" aria-hidden="true"><canvas data-stack></canvas><div class="slabs"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div></div>
+      <section class="hero">
+        <div class="container">
+          <h1>vxperson</h1>
+          <p class="lede">I build low-level tools, mostly in Rust. Together they cover a computer from the boot drive up to the desktop, and all of it is open source.</p>
+          <nav class="index" aria-label="Projects">
+            <ul>
+            <li><a href="/cyan1de/" data-layer="4"><strong>cyan1de</strong><span>The desktop</span></a></li>
+            <li><a href="/hibrid/" data-layer="3"><strong>hibrid</strong><span>The packages</span></a></li>
+            <li><a href="/nexec/" data-layer="2"><strong>nexec</strong><span>The UEFI boot manager</span></a></li>
+            <li><a href="/nexec-lgc/" data-layer="1"><strong>nexec-lgc</strong><span>The legacy BIOS boot manager</span></a></li>
+            <li><a href="/flint/" data-layer="0"><strong>flint</strong><span>The boot drive</span></a></li>
+            </ul>
+          </nav>
+        </div>
+      </section>
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="container">
+          <h2 class="layers__title reveal" id="projects-title">Five projects, one per layer.</h2>
+        <article class="layer" data-layer="4">
+          <div class="layer__copy">
+            <h3 style="view-transition-name:app-cyan1de">cyan1de</h3>
+            <p class="layer__line">Your whole desktop, already set up.</p>
+            <p>Hyprland and Quickshell on Arch Linux, with a panel, launcher, settings app, file manager and package store that all belong together.</p>
+            <div class="actions"><a class="btn btn--solid" href="/cyan1de/">Explore cyan1de <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
           </div>
+        </article>
+        <article class="layer" data-layer="3">
+          <div class="layer__copy">
+            <h3 style="view-transition-name:app-hibrid">hibrid</h3>
+            <p class="layer__line">One command for every package manager.</p>
+            <p>Install, remove, update, list and search with the same words on apt, pacman, dnf, emerge, brew and winget.</p>
+            <div class="actions"><a class="btn btn--solid" href="/hibrid/">Explore hibrid <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+          </div>
+        </article>
+        <article class="layer" data-layer="2">
+          <div class="layer__copy">
+            <h3 style="view-transition-name:app-nexec">nexec</h3>
+            <p class="layer__line">Power on, pick a system, go.</p>
+            <p>It finds the systems on your machine, shows a menu and loads the kernel. If a new kernel fails to start, it can fall back to another entry.</p>
+            <div class="actions"><a class="btn btn--solid" href="/nexec/">Explore nexec <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+          </div>
+        </article>
+        <article class="layer" data-layer="1">
+          <div class="layer__copy">
+            <h3 style="view-transition-name:app-nexec-lgc">nexec-lgc</h3>
+            <p class="layer__line">The same idea, for machines before UEFI.</p>
+            <p>A boot menu for older x86 computers, written in Rust and Assembly and started from the first sector of the disk.</p>
+            <div class="actions"><a class="btn btn--solid" href="/nexec-lgc/">Explore nexec-lgc <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+          </div>
+        </article>
+        <article class="layer" data-layer="0">
+          <div class="layer__copy">
+            <h3 style="view-transition-name:app-flint">flint</h3>
+            <p class="layer__line">Turn an ISO into a drive that boots.</p>
+            <p>Write Windows and Linux images to USB, or build one drive that holds many ISOs and lets you choose at startup.</p>
+            <div class="actions"><a class="btn btn--solid" href="/flint/">Explore flint <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+          </div>
+        </article>
         </div>
-        <nav class="boot" aria-label="Project boot menu" data-boot>
-          <p class="boot__title">Choose a project</p>
-          <ul>
-            <li style="--i:0"><a href="/cyan1de/" data-summary="A Hyprland and Quickshell desktop with a panel, launcher, settings app and package store."><span class="glyph" aria-hidden="true">&#xF0379;</span><span class="boot__name">cyan1de</span><span class="boot__kind">Desktop for Arch Linux</span></a></li>
-            <li style="--i:1"><a href="/flint/" data-summary="Flash a Windows or Linux ISO, or build a multi-boot drive you can drop new ISOs onto."><span class="glyph" aria-hidden="true">&#xF129E;</span><span class="boot__name">flint</span><span class="boot__kind">USB imaging tool</span></a></li>
-            <li style="--i:2"><a href="/nexec/" data-summary="Finds your installed systems, shows a menu and loads the kernel. Plain text config."><span class="glyph" aria-hidden="true">&#xF061A;</span><span class="boot__name">nexec</span><span class="boot__kind">UEFI boot manager</span></a></li>
-            <li style="--i:3"><a href="/nexec-lgc/" data-summary="The nexec idea for older machines that boot from the MBR."><span class="glyph" aria-hidden="true">&#xF0249;</span><span class="boot__name">nexec-lgc</span><span class="boot__kind">Legacy BIOS boot manager</span></a></li>
-            <li style="--i:4"><a href="/hibrid/" data-summary="One set of commands for apt, pacman, dnf, emerge, brew and winget."><span class="glyph" aria-hidden="true">&#xF03D3;</span><span class="boot__name">hibrid</span><span class="boot__kind">Package manager wrapper</span></a></li>
-          </ul>
-          <p class="boot__summary" data-boot-summary>A Hyprland and Quickshell desktop with a panel, launcher, settings app and package store.</p>
-          <p class="boot__keys"><kbd>↑</kbd><kbd>↓</kbd> select <kbd>Enter</kbd> open</p>
-        </nav>
-      </div>
-    </section>
-
-    <section class="section" id="projects" aria-labelledby="projects-title">
+      </section>
+    </div>
+    <section class="section about" id="about" data-drift aria-label="About">
       <div class="container">
-        <h2 id="projects-title" class="reveal">Projects</h2>
-        <p class="section__intro reveal">Some are small, some are still rough around the edges. All are MIT-licensed.</p>
-        <div class="rows">
-        <a class="row reveal row--wide" href="/cyan1de/">
-          <span class="row__icon"><span class="glyph" aria-hidden="true">&#xF0379;</span></span>
-          <span class="row__text"><span class="row__name" style="view-transition-name:app-cyan1de">cyan1de</span><span class="row__kind">Desktop for Arch Linux</span><span class="row__desc">A Hyprland and Quickshell desktop with a panel, launcher, settings app and package store.</span></span>
-          <svg class="icon row__go" aria-hidden="true"><use href="#i-arrow-right"></use></svg><img class="row__shot" src="/assets/img/cyan1de/default-apps.webp" width="1600" height="900" decoding="async" loading="lazy" alt="cyan1de Files, Firefox and a terminal tiled under the floating panel">
-        </a>
-        <a class="row reveal" href="/flint/">
-          <span class="row__icon"><img src="/assets/img/flint-icon.png" width="40" height="40" alt=""></span>
-          <span class="row__text"><span class="row__name" style="view-transition-name:app-flint">flint</span><span class="row__kind">USB imaging tool</span><span class="row__desc">Flash a Windows or Linux ISO, or build a multi-boot drive you can drop new ISOs onto.</span></span>
-          <svg class="icon row__go" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-        </a>
-        <a class="row reveal" href="/nexec/">
-          <span class="row__icon"><span class="glyph" aria-hidden="true">&#xF061A;</span></span>
-          <span class="row__text"><span class="row__name" style="view-transition-name:app-nexec">nexec</span><span class="row__kind">UEFI boot manager</span><span class="row__desc">Finds your installed systems, shows a menu and loads the kernel. Plain text config.</span></span>
-          <svg class="icon row__go" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-        </a>
-        <a class="row reveal" href="/nexec-lgc/">
-          <span class="row__icon"><span class="glyph" aria-hidden="true">&#xF0249;</span></span>
-          <span class="row__text"><span class="row__name" style="view-transition-name:app-nexec-lgc">nexec-lgc</span><span class="row__kind">Legacy BIOS boot manager</span><span class="row__desc">The nexec idea for older machines that boot from the MBR.</span></span>
-          <svg class="icon row__go" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-        </a>
-        <a class="row reveal" href="/hibrid/">
-          <span class="row__icon"><span class="glyph" aria-hidden="true">&#xF03D3;</span></span>
-          <span class="row__text"><span class="row__name" style="view-transition-name:app-hibrid">hibrid</span><span class="row__kind">Package manager wrapper</span><span class="row__desc">One set of commands for apt, pacman, dnf, emerge, brew and winget.</span></span>
-          <svg class="icon row__go" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-        </a>
+        <p class="about__text" style="--n:44"><span style="--i:0">I</span> <span style="--i:1">build</span> <span style="--i:2">whatever</span> <span style="--i:3">I</span> <span style="--i:4">feel</span> <span style="--i:5">like</span> <span style="--i:6">building,</span> <span style="--i:7">then</span> <span style="--i:8">make</span> <span style="--i:9">it</span> <span style="--i:10">run</span> <span style="--i:11">in</span> <span style="--i:12">as</span> <span style="--i:13">many</span> <span style="--i:14">places</span> <span style="--i:15">as</span> <span style="--i:16">I</span> <span style="--i:17">can.</span> <span style="--i:18">I</span> <span style="--i:19">like</span> <span style="--i:20">the</span> <span style="--i:21">part</span> <span style="--i:22">of</span> <span style="--i:23">a</span> <span style="--i:24">computer</span> <span style="--i:25">most</span> <span style="--i:26">people</span> <span style="--i:27">never</span> <span style="--i:28">see:</span> <span style="--i:29">boot</span> <span style="--i:30">managers,</span> <span style="--i:31">disk</span> <span style="--i:32">images,</span> <span style="--i:33">and</span> <span style="--i:34">the</span> <span style="--i:35">small</span> <span style="--i:36">details</span> <span style="--i:37">that</span> <span style="--i:38">decide</span> <span style="--i:39">whether</span> <span style="--i:40">it</span> <span style="--i:41">starts</span> <span style="--i:42">at</span> <span style="--i:43">all.</span></p>
+        <div class="about__more reveal">
+          <div><h3>What I use</h3><p>Rust first. Then QML, Lua, Shell and Python, on Linux with Hyprland.</p></div>
+          <div><h3>How it gets done</h3><p>Mostly stubbornness, plus some pure luck. Everything is open source because that's the future I want.</p></div>
         </div>
       </div>
     </section>
-
-    <section class="section section--soft" id="about" aria-labelledby="about-title">
-      <div class="container split">
-        <div class="reveal">
-          <h2 id="about-title">How I work</h2>
-          <p>I build whatever I feel like building and make sure it's cross-platform. I write CLI tools and desktop interfaces in Rust because I enjoy the process, and I keep everything open source because I'm all for an open source future.</p>
-          <p>I like working close to the machine: boot managers, disk images, boot entries, and the small details that decide whether a computer starts the way it should.</p>
-          <blockquote>Most of my working tools are the result of stubbornness and pure luck.</blockquote>
-        </div>
-        <dl class="facts reveal">
-          <div><dt>Things I reach for</dt><dd>Rust, QML, Lua, Shell, Python, Linux, Hyprland and Git</dd></div>
-          <div><dt>Things I like working on</dt><dd>Boot managers, firmware-facing code, disk images, Linux desktops and small command-line tools</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section outro" aria-labelledby="outro-title">
-      <div class="art art--rings" aria-hidden="true"></div>
+    <section class="section outro">
       <div class="container reveal">
-        <h2 id="outro-title">Everything I make is on GitHub.</h2>
-        <p>Issues and pull requests are welcome.</p>
-        <a class="btn btn--solid" href="https://github.com/vxperson" target="_blank" rel="noopener noreferrer">github.com/vxperson <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        <h2>Read the code.</h2>
+        <p class="lede">Every project is public and MIT-licensed. Issues and pull requests are welcome.</p>
+        <div class="actions"><a class="btn btn--solid" href="https://github.com/vxperson" target="_blank" rel="noopener noreferrer">github.com/vxperson <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></div>
       </div>
     </section>
   </main>
   <footer class="site-footer">
-    <div class="container site-footer__inner">
+    <div class="container">
       <p>© <span data-year>2026</span> vxperson</p>
       <p>No trackers, no cookies.</p>
       <a href="https://github.com/vxperson/vxperson.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
-      <a href="#top">Back to top ↑</a>
+      <a href="#top">Back to top</a>
     </div>
   </footer>
 </body>
