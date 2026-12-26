@@ -215,11 +215,9 @@
     <section class="section">
       <div class="container">
         <h2 class="reveal">Install</h2>
-        <p class="section__intro reveal">Download the latest <code>cyanctl</code> package and its <code>.sha256</code> file from <a href="https://github.com/vxperson/cyan1de/releases/latest">the releases page</a>, then run:</p>
-<div class="code reveal"><pre tabindex="0"><code>cd ~/Downloads
-sha256sum -c cyanctl-*.pkg.tar.zst.sha256
-sudo pacman -U ./cyanctl-*.pkg.tar.zst
-cyanctl install</code></pre><button type="button" class="code__copy" data-copy>Copy</button></div><p class="note reveal">Your existing <code>~/.config/hypr</code> and <code>~/.config/quickshell</code> are backed up with a timestamp first.</p>
+        <p class="section__intro reveal"><a href="https://aur.archlinux.org/packages/cyanctl">cyanctl</a> is on the AUR. Install it with <code>yay</code>, then run it:</p>
+<div class="code reveal"><pre tabindex="0"><code>yay -S cyanctl
+cyanctl install</code></pre><button type="button" class="code__copy" data-copy>Copy</button></div><p class="note reveal">Using <code>paru</code>? Run <code>paru -S cyanctl</code> instead. Your existing <code>~/.config/hypr</code> and <code>~/.config/quickshell</code> are backed up with a timestamp first.</p>
       </div>
     </section>
     <nav class="container pager" aria-label="Other projects">

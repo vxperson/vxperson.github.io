@@ -25,7 +25,7 @@ assets/licenses/            Font licences
 
 Copy lives directly in each page; the header and footer are repeated in all six, so change them together. Version numbers and the `flint` download links (`v2.2.2`) are hardcoded.
 
-A repo with its own GitHub Pages site takes over `vxperson.com/<repo>/`. `cyan1de` currently has one (`gh-pages` branch), so `cyan1de/index.html` here is not served until that is turned off.
+A repo with its own GitHub Pages site takes over `vxperson.com/<repo>/`, so keep Pages off for the five project repos. The old `cyan1de` demo site is saved under its `demo-site-backup` tag.
 
 ## Preview locally
 
@@ -41,7 +41,7 @@ python3 -m http.server 4173
 
 - **Done:** repo created at `vxperson/vxperson.github.io`, site pushed to `main`, Pages enabled (`main` / root), Pages build finished, custom domain set to `vxperson.com`.
 - **Done:** Cloudflare DNS points at GitHub Pages (`vxperson.com` and `www` are both CNAMEs to `vxperson.github.io`, DNS only). GitHub's health check reports `is_served_by_pages: true` and `is_pointed_to_github_pages_ip: true`.
-- **Remaining:** GitHub is still issuing the HTTPS certificate. Once `curl -sI https://vxperson.com` returns `200`, run the command in step 2 to enforce HTTPS.
+- **Done:** HTTPS certificate issued and **Enforce HTTPS** turned on. If the certificate ever goes missing, remove the custom domain in **Settings → Pages** and add it again.
 
 ### 1. Cloudflare DNS (done, kept for reference)
 
@@ -57,13 +57,7 @@ python3 -m http.server 4173
 
 Cloudflare flattens the apex CNAME into GitHub Pages' IP addresses automatically. Leave the `sig1._domainkey`, `MX` and `TXT` records untouched; those are iCloud email records.
 
-### 2. Enable HTTPS and verify (remaining)
-
-Wait for GitHub to issue the certificate, then enable **Enforce HTTPS** in **Settings → Pages**, or run:
-
-```bash
-gh api --method PUT repos/vxperson/vxperson.github.io/pages -F 'https_enforced=true'
-```
+### 2. Verify HTTPS
 
 Check everything:
 
