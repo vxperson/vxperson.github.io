@@ -288,6 +288,66 @@
   }
 
   /* ------------------------------------------------------------------------
+     Boot menu, copy buttons, project demos
+     ------------------------------------------------------------------------ */
+
+  const boot = document.querySelector('[data-boot]');
+  if (boot) {
+    const links = Array.from(boot.querySelectorAll('a'));
+    const summary = boot.querySelector('[data-boot-summary]');
+    let selected = 0;
+    const select = (i) => {
+      selected = (i + links.length) % links.length;
+      links.forEach((link, n) => link.classList.toggle('is-selected', n === selected));
+      summary.textContent = links[selected].dataset.summary;
+    };
+    links.forEach((link, i) => {
+      link.addEventListener('mouseenter', () => select(i));
+      link.addEventListener('focus', () => select(i));
+    });
+    select(0);
+    document.addEventListener('keydown', (event) => {
+      const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+      // Only take the arrows while the menu has focus, or at the top with nothing focused,
+      // so they still scroll the page everywhere else.
+      const idle = document.activeElement === document.body && window.scrollY < 40;
+      if (!step || !(idle || boot.contains(document.activeElement))) return;
+      event.preventDefault();
+      links[(selected + step + links.length) % links.length].focus();
+    });
+  }
+
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.parentElement.querySelector('code').textContent);
+        button.textContent = 'Copied';
+      } catch (err) {
+        button.textContent = 'Select and copy';
+      }
+      setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+    });
+  });
+
+  const modes = document.querySelector('[data-modes]');
+  modes?.querySelectorAll('button').forEach((button) => {
+    button.addEventListener('click', () => {
+      modes.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      modes.querySelector('[data-mode-text]').textContent = button.dataset.text;
+    });
+  });
+
+  const managers = document.querySelectorAll('[data-translate] li');
+  if (managers.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let current = 0;
+    setInterval(() => {
+      managers[current].classList.remove('is-selected');
+      current = (current + 1) % managers.length;
+      managers[current].classList.add('is-selected');
+    }, 1400);
+  }
+
+  /* ------------------------------------------------------------------------
      Footer year
      ------------------------------------------------------------------------ */
 

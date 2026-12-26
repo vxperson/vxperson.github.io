@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hibrid | one CLI for many package managers</title>
+  <meta name="description" content="One set of commands for apt, pacman, dnf, emerge, brew and winget.">
+  <meta name="author" content="vxperson">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#12110f">
+  <link rel="canonical" href="https://vxperson.com/hibrid">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="vxperson">
+  <meta property="og:url" content="https://vxperson.com/hibrid">
+  <meta property="og:title" content="hibrid | one CLI for many package managers">
+  <meta property="og:description" content="One set of commands for apt, pacman, dnf, emerge, brew and winget.">
+  <meta property="og:image" content="https://vxperson.com/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <!-- Set theme before first paint -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove('no-js');
+      root.classList.add('js');
+      var theme = 'dark';
+      var scheme = 'ember';
+      var schemes = ['ember', 'moss', 'harbor', 'plum', 'graphite'];
+      try {
+        var stored = localStorage.getItem('vx-theme');
+        if (stored === 'light' || stored === 'dark') {
+          theme = stored;
+        } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+          theme = 'light';
+        }
+        var storedScheme = localStorage.getItem('vx-scheme');
+        if (schemes.indexOf(storedScheme) !== -1) scheme = storedScheme;
+      } catch (e) {}
+      root.dataset.theme = theme;
+      root.dataset.scheme = scheme;
+    })();
+  </script>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-nerd-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=5">
+  <script src="/assets/js/main.js?v=5" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6.1 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 3 .1 3.3.8.9 1.2 2 1.2 3.3 0 4.7-2.8 5.8-5.5 6.1.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.5 11.5 0 0 0 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.4a1.9 1.9 0 0 0 0-3.8h-.6a1.6 1.6 0 0 1 0-3.2H16a5 5 0 0 0 5-5c0-3.3-4-6-9-6Z"/><circle cx="7.8" cy="11.2" r="1"/><circle cx="10" cy="7.4" r="1"/><circle cx="14.6" cy="7.8" r="1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="/" aria-label="vxperson home">vxperson<span class="brand__dot">.</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="/#projects">Projects</a>
+        <a href="/#about">About</a>
+        <a href="https://github.com/vxperson" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      </nav>
+      <div class="header__actions">
+        <div class="scheme-picker">
+          <button class="icon-btn scheme-toggle" type="button" aria-label="Choose color scheme" title="Color scheme" aria-haspopup="true" aria-expanded="false" aria-controls="scheme-pop">
+            <svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg>
+          </button>
+          <div class="scheme-pop" id="scheme-pop" role="group" aria-label="Color scheme">
+            <div class="scheme-pop__head">
+              <p class="scheme-pop__title">Color scheme</p>
+              <p class="scheme-pop__hint">Saved on this device</p>
+            </div>
+            <div class="scheme-options">
+              <button class="scheme-option" type="button" data-scheme-option="ember" aria-pressed="true">
+                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="scheme-option__text"><strong>Ember</strong><small>Terracotta and ochre</small></span>
+                <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <button class="scheme-option" type="button" data-scheme-option="moss" aria-pressed="false">
+                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="scheme-option__text"><strong>Moss</strong><small>Sage and wheat</small></span>
+                <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <button class="scheme-option" type="button" data-scheme-option="harbor" aria-pressed="false">
+                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="scheme-option__text"><strong>Harbor</strong><small>Muted teal and sand</small></span>
+                <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <button class="scheme-option" type="button" data-scheme-option="plum" aria-pressed="false">
+                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="scheme-option__text"><strong>Plum</strong><small>Dusty rose and amber</small></span>
+                <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <button class="scheme-option" type="button" data-scheme-option="graphite" aria-pressed="false">
+                <span class="scheme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="scheme-option__text"><strong>Graphite</strong><small>Quiet and nearly monochrome</small></span>
+                <svg class="icon scheme-option__check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+            </div>
+          </div>
+          <p class="sr-only" role="status" data-scheme-status></p>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero hero--app">
+      <div class="art art--strata" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="hero__kind"><span class="glyph" aria-hidden="true">&#xF03D3;</span> Package manager wrapper</p>
+          <h1 class="hero__title hero__title--app" style="view-transition-name:app-hibrid">hibrid</h1>
+          <p class="lead">One command-line tool to install, remove, update, list and search packages, so you don't have to remember each manager's flags.</p>
+          <div class="actions"><a class="btn btn--solid" href="#install">Build it <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a><a class="btn" href="https://github.com/vxperson/hibrid" target="_blank" rel="noopener noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></div>
+          <p class="note">No release yet.</p>
+        </div>
+        <div class="panel term" data-translate><p class="term__cmd"><span aria-hidden="true">$ </span>hibrid install vim</p><p class="note">instead of remembering</p><ul><li class=is-selected><span>apt</span><code>sudo apt install vim</code></li><li><span>pacman</span><code>sudo pacman -S vim</code></li><li><span>dnf</span><code>sudo dnf install vim</code></li><li><span>emerge</span><code>sudo emerge vim</code></li><li><span>brew</span><code>brew install vim</code></li><li><span>winget</span><code>winget install vim</code></li></ul></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <h2 class="reveal">Commands</h2>
+<div class="table reveal" tabindex="0"><table><thead><tr><th scope="col">Command</th><th scope="col">Short flag</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><code>install</code></th><td><code>-I</code></td><td>Install a package</td></tr><tr><th scope="row"><code>remove</code></th><td><code>-R</code></td><td>Remove a package</td></tr><tr><th scope="row"><code>update</code></th><td><code>-U</code></td><td>Update everything, or one package</td></tr><tr><th scope="row"><code>list</code></th><td><code>-L</code></td><td>List installed packages</td></tr><tr><th scope="row"><code>search</code></th><td><code>-S</code></td><td>Search for a package</td></tr></tbody></table></div><p class="note reveal">Add <code>-d</code> for a dry run, <code>-y</code> to skip confirmation, <code>-f</code> for Flatpak on Linux.</p>
+      </div>
+    </section>
+    <div id="install"></div>
+    <section class="section section--soft">
+      <div class="container">
+        <h2 class="reveal">Build from source</h2>
+        <p class="section__intro reveal">Linux and macOS:</p>
+<div class="code reveal"><pre tabindex="0"><code>git clone https://github.com/vxperson/hibrid
+cd hibrid
+sudo ./scripts/install.sh</code></pre><button type="button" class="code__copy" data-copy>Copy</button></div><p class="note reveal">On Windows, run <code>scripts\install.bat</code> as Administrator. Needs Rust 1.56 or newer.</p>
+      </div>
+    </section>
+    <nav class="container pager" aria-label="Other projects">
+      <a href="/nexec-lgc/"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> nexec-lgc</a>
+      <a href="/cyan1de/">cyan1de <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span data-year>2026</span> vxperson</p>
+      <p>No trackers, no cookies.</p>
+      <a href="https://github.com/vxperson/vxperson.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

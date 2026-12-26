@@ -9,7 +9,8 @@ The header has a color scheme picker with five palettes (Ember, Moss, Harbor, Pl
 ## What's inside
 
 ```
-index.html                  Homepage (hero, cyan1de gallery, project list, about, outro, lightbox)
+index.html                  Homepage (boot menu, project list, about)
+<app>/index.html            One page each: cyan1de, flint, nexec, nexec-lgc, hibrid
 404.html                    GitHub Pages 404 page
 CNAME                       vxperson.com
 .nojekyll                   Serve files as-is (skip Jekyll)
@@ -22,7 +23,9 @@ assets/fonts/               JetBrainsMono Nerd Font (regular, italic, medium, bo
 assets/licenses/            Font licences
 ```
 
-Project copy lives directly in `index.html`. Release download links in the `flint` entry point at `v2.2.2`; the `nexec` / `nexec-lgc` links open their latest release pages.
+Copy lives directly in each page; the header and footer are repeated in all six, so change them together. Version numbers and the `flint` download links (`v2.2.2`) are hardcoded.
+
+A repo with its own GitHub Pages site takes over `vxperson.com/<repo>/`. `cyan1de` currently has one (`gh-pages` branch), so `cyan1de/index.html` here is not served until that is turned off.
 
 ## Preview locally
 
@@ -89,4 +92,4 @@ git push
 
 GitHub Pages redeploys automatically on every push to `main`.
 
-When you change `assets/css/styles.css` or `assets/js/main.js`, bump the `?v=4` version number on those URLs in `index.html` (and the CSS URL in `404.html`). GitHub Pages caches assets for about 10 minutes, so without a new version number a returning browser can pair the new HTML with the old CSS, which makes new components look unstyled. Bump it to `?v=5`, `?v=6`, and so on after each asset change.
+When you change `assets/css/styles.css` or `assets/js/main.js`, bump the `?v=5` version number on those URLs in every page. GitHub Pages caches assets for about 10 minutes, so without a new version number a returning browser can pair the new HTML with the old CSS, which makes new components look unstyled. Bump it to `?v=6`, `?v=7`, and so on after each asset change.
